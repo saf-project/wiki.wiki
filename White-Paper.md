@@ -1,7 +1,9 @@
 
-Sea-freight Automation Framework (SAF)
+## Sea-freight Automation Framework (SAF)
 
 ### Alex Goussiatiner, Senior Port Consultant, Vancouver, Canada
+
+ - [ ] List item
 
 # 1. Introduction
 
@@ -55,20 +57,14 @@ These factors combined result in:
 -   Additional cost for stakeholders for usage of commercial integration platforms
     
 
-  
-  
 
 Sea-freight Automation Framework (SAF) is an “open source” initiative to introduce “automation framework” - a set of APIs for supply chain operation and communications. Its objective is to unify and further automate business processes (see Table.1).:
 
-  
+| Current Paradigm  |SAF  |
+|Human Control Supply Chain Processes and Manual User Tasks |Machine Control Supply Chain with process flow automation spanning over all supply chain participants with less dependency on human availability and efficiency. |
+|  |  |
 
-Current Paradigm
 
-SAF
-
-Human Control Supply Chain Processes and Manual User Tasks
-
-Machine Control Supply Chain with process flow automation spanning over all supply chain participants with less dependency on human availability and efficiency.
 
 Large Monolithic Platforms
 
@@ -78,7 +74,7 @@ Process “Silos”
 
 Full integration between processes
 
-# Incommensurable User Interfaces for online services
+Incommensurable User Interfaces for online services
 
 Unified user Int
 
@@ -99,8 +95,6 @@ Table 1. SAF
 # 2. Concept of Engagement
 
 ### Definition of Engagement
-
-  
 
 SAF engagement concept derives from the concept of “smart contracts” used in ‘blockchains”. As defined by Nick Szabo [3] : “Smart contract: A set of promises, including protocols within which the parties perform on the other promises. The protocols are usually implemented with programs on a computer network, or in other forms of digital electronics, thus these contracts are "smarter" than their paper-based ancestors. No use of artificial intelligence is implied.”
 
@@ -124,11 +118,11 @@ SAF identifies types of repetitive sea freight engagements requiring communicati
 
   
 
-Example: Export Declaration Engagement (EXPD)
+#### Example: Export Declaration Engagement (EXPD)
 
 Target milestone for the engagement : “export declaration approved by Customs”. Actors are Exporter, country Customs service and Shipper. Promises 0f the actors in this engagement types must be in compliance with country customs regulations and should follow rules for particular cargo type and country of destination. In general terms, exporters provides export declaration and additional documents required, customs evaluate the declaration then accept or refuse the export. If declaration is accepted, it gets communicated to shipper.
 
-Example: Contract Of Carriage (COC)-FCL Shipping Engagement
+#### Example: Contract Of Carriage (COC)-FCL Shipping Engagement
 
 Full container load (FCL) shipping is a “door to door” sea-freight concept. Containers are sealed at the origin and opened at the destination. Therefore the target milestone for this engagement is a “full container arrived at the destination”.
 
@@ -156,24 +150,25 @@ However to achieve the engagement target milestone additional actors are require
   
   
   
+|Actor| Promise |Contract |
+|--|--|--|
+| Empty Depot Operator | Release Empty Container |Empty Depot Service Contract with Shipping Line|
+||--||
+||Send Empty Container Release Notification to ||Shipping Line
   
   
   
   
 
-Actor
 
-Promise
 
-Contract
 
-Empty Depot Operator
 
-Release Empty Container
 
-Empty Depot Service Contract with Shipping Line
 
-Send Empty Container Release Notification to Shipping Line
+
+
+
 
 Empty Depot Service Contract with Shipping Line
 
