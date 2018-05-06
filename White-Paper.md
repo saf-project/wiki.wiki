@@ -3,7 +3,6 @@
 
 ### Alex Goussiatiner, Senior Port Consultant, Vancouver, Canada
 
- - [ ] List item
 
 # 1. Introduction
 
