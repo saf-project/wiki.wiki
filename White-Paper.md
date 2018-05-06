@@ -1,4 +1,528 @@
-Welcome to the wiki wiki!
 
+Sea-freight Automation Framework (SAF)
 
-sffffef
+### Alex Goussiatiner, Senior Port Consultant, Vancouver, Canada
+
+# 1. Introduction
+
+The current supply chain operations and information technology paradigm can be characterized as follows:
+
+-   Human Control Supply Chain Processes and Manual User Tasks
+    
+
+Processes automation used in an individual Operating System does not span outside of the operating systems to automate processes with multiple supply chain participants.  Existing supply chain business processes require execution of manual repetitive user tasks related to commencing, execution and closure of various shipping contracts and agreements. It includes phone calls, emails, entering data in various WEB forms, filing documents, recording execution of the contracts, tracking cargo, etc
+
+-   Large Monolithic Platforms
+    
+
+Most IT platforms that are used in the industry are large, hard-to-change monolithic systems, which limit the ability for dynamic adaptation to new technologies and business conditions.
+
+This assessment is applicable to Operating Systems, which support an internal operation of the organizations taking part in the supply chain and provide web access to clients: Exporter Shipping Platforms, Customs Single Window Systems, Shipping Line Operating Platforms, Rail Operating Platforms, Marine Terminal Operating System (TOS), Trucking Company Platforms, Port Management Information System, etc.
+
+It also applies to Integration Platforms, which support integration amongst operating systems and individual web clients: Commercial Cloudbase Integration Platforms [1][2], Port Community Systems (PCS), e-Payment Gateway Platforms, etc
+
+  
+
+-   Process “Silos”
+    
+
+Business processes are executed in “process silos”. For instances, Customs Declaration Process is executed in the “silo” of Exporter Shipping Platform and Customs Single Window, export booking process is executed in the “silo” of Shipping Line or Commercial Export Booking Platform, Vessel Booking process is executed in silo of PCS, vehicle booking and delivery order processes are executed in silo of TOS, etc.
+
+As a result, processes are not sharing data, there is no clear data visibility for the entire supply chain and participants often are obliged to re-enter data.
+
+  
+
+-   Incommensurable User Interfaces
+    
+
+During a typical work day, a user performing repetitive tasks will often use multiple dissimilar online services, provided by various operating and integration platforms. For instance, the user interface for “export cargo booking by shipping line” is often different for each TOS.
+
+-   No Industry-Wide APIs and Communication Protocols
+    
+
+There exist no standard APIs in the industry. Operating and Integration systems of the same type often don’t have the same integration capabilities. Various formats of messages such as: EDI, XML, comma-separated values files, Excel, etc. require specialized parsing software.
+
+In addition, further complexity is that multiple application level communication protocols are used in the industry: FTP, Email, WEB Services, etc.
+
+These factors combined result in:
+
+-   A low Level of automation
+    
+-   High software initial and maintenance cost
+    
+-   Additional cost for small volume exporters and importers forced to procure services of intermediaries: customs brokers, freight forwarders, etc.
+    
+-   Additional cost for stakeholders for usage of commercial integration platforms
+    
+
+  
+  
+
+Sea-freight Automation Framework (SAF) is an “open source” initiative to introduce “automation framework” - a set of APIs for supply chain operation and communications. Its objective is to unify and further automate business processes (see Table.1).:
+
+  
+
+Current Paradigm
+
+SAF
+
+Human Control Supply Chain Processes and Manual User Tasks
+
+Machine Control Supply Chain with process flow automation spanning over all supply chain participants with less dependency on human availability and efficiency.
+
+Large Monolithic Platforms
+
+Individual well defined granular services, integrated, when required, with traditional Operating Systems.
+
+Process “Silos”
+
+Full integration between processes
+
+# Incommensurable User Interfaces for online services
+
+Unified user Int
+
+erfaces for all online services
+
+No Industry-Wide Standard APIs
+
+Standard engagement services APIs: message data structures and services definitions written using Interface Description Language (IDL).
+
+No Industry-Wide Standard Communication Protocol
+
+gRPC Protocol - modern, cross-platform, open source remote procedure call protocol (initially developed at [Google](https://en.wikipedia.org/wiki/Google) )
+
+  
+
+Table 1. SAF
+
+# 2. Concept of Engagement
+
+### Definition of Engagement
+
+  
+
+SAF engagement concept derives from the concept of “smart contracts” used in ‘blockchains”. As defined by Nick Szabo [3] : “Smart contract: A set of promises, including protocols within which the parties perform on the other promises. The protocols are usually implemented with programs on a computer network, or in other forms of digital electronics, thus these contracts are "smarter" than their paper-based ancestors. No use of artificial intelligence is implied.”
+
+Engagement is simply a set of promises by actors in shipping processes to handle a particular asset: a shipping container, conventional (general cargo) consignment, export declaration, marine vessel. Realization of the promises leads to achieving a certain target milestone event such as “export declaration is accepted”, “container arrived” (at marine container terminal) , “vessel departed”.
+
+Actor is a person, company or government agency , which performs a particular “business role” in shipping processes e.g.: “Shipper”, “Shipping Line”, “Consignee”, “Export Marine Terminal Operator”, “Import Marine Terminal Operator“, “Empty Depot Operator”, “Weighing Station Operator“, “Customs”, “Trucking Company”, etc. The definition extends to companies performing as an agent on behalf of its clients: customs brokers, freight forwarders, etc
+
+SAF presumes that all physical shipping tasks such as: container stuffing, road transportation, and vessel discharge as well as all non-physical tasks such as preparation of the contracts and documents, data input, data exchange, payment processing are performed to fulfill a certain promise (or commitment) pledged by an actor.
+
+  
+
+Promises are identified in the formal contracts such as “contract of carriage” , “terminal services contract” or in less formal contracts such as “vehicle booking”, an appointment provided to a trucking company by a marine terminal. Most contracts in the container shipping are backed up by Governing Regulations: country laws, directives by International Maritime Organizations, etc.
+
+  
+
+### Engagement Types
+
+  
+
+SAF identifies types of repetitive sea freight engagements requiring communication between actors: Export Declaration (EXPD) , Contract Of Carriage (COC), Trucking Services (TRS), Import Declaration (IMPD, etc.
+
+  
+
+Example: Export Declaration Engagement (EXPD)
+
+Target milestone for the engagement : “export declaration approved by Customs”. Actors are Exporter, country Customs service and Shipper. Promises 0f the actors in this engagement types must be in compliance with country customs regulations and should follow rules for particular cargo type and country of destination. In general terms, exporters provides export declaration and additional documents required, customs evaluate the declaration then accept or refuse the export. If declaration is accepted, it gets communicated to shipper.
+
+Example: Contract Of Carriage (COC)-FCL Shipping Engagement
+
+Full container load (FCL) shipping is a “door to door” sea-freight concept. Containers are sealed at the origin and opened at the destination. Therefore the target milestone for this engagement is a “full container arrived at the destination”.
+
+Main actors in the engagement are shipper, shipping line, trucking company, rail (if applicable) and consignee. Their promises are stated in the terms of conditions of the “contract of carriage” governed by Bill Of Lading (BOL).
+
+There exist a number of types of BOLs. For instance, “To a named person or consignee” - that a person alone will be able to collect the goods at the destination against presentation of the original BOL (“Straight” BOL).
+
+For this BOL type, standard shipper’s promises are as follows:
+
+-   Transport empty container from empty depot to exporter premises
+    
+-   Load cargo inside container
+    
+-   Provide verified gross container weight to shipping line and export marine terminal
+    
+-   Transport container to export marine terminal
+    
+-   Send shipping instruction to shipping line
+    
+
+  
+
+However to achieve the engagement target milestone additional actors are required: Empty Depot Operator, Weighing Station Operator,Export Marine Terminal Operator and Import Marine Terminal Operator. The following table contains some of their promises:
+
+  
+  
+  
+  
+  
+  
+  
+
+Actor
+
+Promise
+
+Contract
+
+Empty Depot Operator
+
+Release Empty Container
+
+Empty Depot Service Contract with Shipping Line
+
+Send Empty Container Release Notification to Shipping Line
+
+Empty Depot Service Contract with Shipping Line
+
+  
+
+Weighing Station Operator
+
+  
+
+Weigh Container
+
+Weighing Station Operator Service contract with Shipper
+
+  
+
+Send Weight Declaration to Shipping Shipper
+
+  
+
+Weighing Station Operator Service contract with Shipper
+
+  
+
+Export Marine Terminal Operator
+
+  
+
+Accept Export Container
+
+Terminal Service Contract with Shipping Line
+
+  
+
+Send ”Container Received” Notification to Shipping Line and Shipper
+
+Terminal Service Contract with Shipping Line
+
+  
+Table 2. COC Engagement Promises
+
+  
+
+Catalog Of Engagements
+
+SAF identifies catalog of the engagements required for the sea-freight operations. Each item in the catalog is attributed by code, engagement type and participating actors (see Table 3.)
+
+  
+  
+
+![](https://lh4.googleusercontent.com/0Z4VMgWY6VI3VedVhrhamxYWkOxy5MrbT13RVdR-KuW9ap4ulBHvvmS6Ap775YVT0ksB52JUxRKl5Y06ZJeQGGXnmnltjZKZjKEdNE-cMdnlPu6GY-JQmuJY_wJlURrsJfhlimV3)
+
+Table 3. Catalog of Engagements, Actors and Services
+
+  
+
+  
+  
+
+# 3.Engagement Chain Pattern
+
+Engagement Chain
+
+Service is autonomous application, which performs one well defined function and is available on the Internet.
+
+Manager service - fully automated application (no user tasks) which tracks and controls execution of the engagement processes. For example, COC Manager-an application controlling COC engagement process.
+
+Actor service- semi-automated application (some user tasks). The application support human machine interface and automate execution of an engagement processes on behalf of an actor. For example, COC Shipper - an application particIpating in COC engagement on behalf of a shipper.
+
+Engagement chain is a temporary group of services participating in an engagement process. It consists of one manager service and multiple actor services (one per actor). Chain is established dynamically every time new engagement process is created. The chain becomes depreciated whenever the engagement process terminates.
+
+![](https://lh6.googleusercontent.com/1204MN5ivwjvpsLu9FQLskkZZIjRViLfNS9enZAL-M9g15IAn_TUy7MlOt5dVnazpXBDP3v1TAFCF090hWvy1DXnHOwvPmBJIRGxibLnmLotKTWOzOjWiNwsJI6EbqxoIWcbuxTL)
+
+Fig. 1 EXPD and COC Engagement Chains
+
+  
+
+Example. Export Declaration Chain (EXPD).
+
+EXPD Chain consist of an EXPD Manager and three actor services: EXPD Exporter, EXPD Customs and EXPD Shipper.
+
+  
+
+Example. Contract of Carriage Chain (COC)
+
+The Chain consist of a manager service COC Manager, actor services for parties in the contract of carriage: COC Shipper and COC Shipping Line and number of additional representing actors participating in the shipping: trucking companies, weighing station operators, marine container terminals, etc
+
+Manager and Actor Services Responsibilities
+
+Service Discovery
+
+SAF network of independent services should be in constant evolution: services will startup and shutdown, and the service network location (IP address and port) will be changing due to upgrades. However SAF services will be able to find each other and form engagement chains.
+
+To accomplish this, SAF needs a centralized service registry (SAF SR) - a database containing the network location of active services. A service instance will register its network location and refresh its registration periodically. Registration is removed by either delete request or by instance registration timing out.
+
+Creation of the Engagement Process
+
+Manager service records the creation of the engagement process and assigns a unique process identifier. This ID is used in all further communications between actors and manager services. The process is created when parties agree to cooperate to execute the engagement. For instance, COC Manager creates COC engagement process after receiving booking confirmation message from COC Shopping Line.
+
+Performing Tasks on Behalf of the Actors
+
+The engagement manager and actor services perform automatic tasks on behalf of the participating actors. It replaces ‘user’ tasks, performed by human users.
+
+For instance , COC Manager performs automatic lookup of the applicable shipping rate on behalf of a Shipping Line and responds to CCC Shipper service by sending Quotation message.
+
+Contract Data Objects
+
+Execution of engagement process is governed by the terms and conditions of the contracts between participating actors. SAF Manager services maintain data objects containing parameters of the contracts and type of messages exchanged during the execution.
+
+The contract data objects are communicated between services when required. For instance, COC manager receives data object containing parameters of the COC contract from Shipping Line, stores it in the local database and sends it to the Shipper.
+
+Upon request SAF services produce a document containing text of the Contract. For Example, COC Consignee produce “Bill Of Lading” in pdf format.
+
+Engagement Process Ledger
+
+Manager service database maintains a record of the current state of the engagement process as well as a Ledger: immutable records of all messages received and sent by the services during process execution.
+
+Facade
+
+Actor services perform as facade for traditional operating systems such as customs single window, shipping line platform, terminal operating system (TOS), etc. For example, EXPD Customs service performs as a facade for customs single window system. It receives SAF defined messages from EXPD Manager converts and sends it to Customs Single Window platform in a format required by the Customs Authority. Similarly COC Export Terminal and COC Import Terminal Services perform as facades for Terminal Operating System.
+
+Controlling Message Queue
+
+If for any reason message cannot be delivered to the destination service , the service must be able to store the message and resend it when the destination becomes available.
+
+Handling Delays
+
+Manager services keep track of communications related to the engagement process and intervene if there are delays. For example: COC Manager sends a Booking Request Message to the COC Shipper. If the response from the COC Shipping Line has not arrived within 24 hrs, COC Manager sends an email notification to the Shipping Line contact. After two email notifications, if no response, Manager closes the COC process.
+
+Inter-Chain Communication
+
+Processes exchange data amongst themselves. This is done by communication between services representing the same actor. For example, Shipper Application contains two SAF services: EXPD Shipper and COC Shipper (see Fig. 1). Shipper enters Customs Export Declaration Number in COC Shipper. The service communicates with EXPD Shipper, receives complete description of the goods , gross weight, etc, forms a message and sends the message to COC Manager to obtain quotation from Shipping Line. COC Shipper uses the declaration data also at the later stage to make container booking.
+
+Payment Processing
+
+Upon receiving certain milestones in the Engagement process, Manager service automatically generates and sends invoice to the ‘payer’ actor service. It follows predefined control process if notification of payment has not received after the due time. If Engagement services are implemented using blockchain Manager service facilitates cryptocurrency exchanges between actor service.
+
+The following table summarises responsibilities of Engagement actor and manager services:
+
+Responsibility
+
+  
+
+Actor Service
+
+Manager Service
+
+  
+
+Service Discovery
+
+  
+
+√
+
+√
+
+Creation of the Engagement Process
+
+  
+
+√
+
+Performing Tasks on Behalf of the Actors
+
+√
+
+√
+
+Contract Data Objects
+
+  
+
+√
+
+Engagement Process Ledger
+
+  
+
+√
+
+Facade
+
+√
+
+  
+
+Controlling Message Queue
+
+  
+
+√
+
+Handling Delays
+
+  
+
+√
+
+Inter-Chain Communication
+
+√
+
+  
+
+Payment Processing
+
+  
+
+√
+
+  
+
+Table 4. Service Responsibilities
+
+  
+
+# 4. SAF APIs
+
+### Service API
+
+  
+
+Application programming interface (API) is an agreement between the service and its clients. It defines requests the service will receive and expected responses.
+
+SAF defines one API for each service. SAF services play both client and server role. For instance, EXPD Customs uses EXPD Manager API to call EXPD Manager Services and visa versa (See Fig.2 ).![](https://lh5.googleusercontent.com/4P8bdEbA8Ro8oHprgGkKENe3yBBsy7JdvhoZQmvjrr70f8ge_WmlyQztarsGwiUcbY9VLt6RbugVzVJFUr_ZY1EQO0G_7Mp7xQ_DrJSXuK4LOIH8S2A9FxCiADlWDfw7S5wZ_mUc)
+
+Fig. 2. SAF APIs
+
+  
+
+SAF APIs use [Protocol Buffers](https://github.com/google/protobuf) (Google's open source data interchange format) version 3 (Proto 3) as their Interface Definition Language (IDL) to define the API interface and the structure of the payload messages. The APIs precisely define methods that clients can call , as well as parameter and return messages for the methods.
+
+For example, Fig,3 contains fragment of the Service Definition for the COC Manager written in Proto 3.
+
+![](https://lh6.googleusercontent.com/TMU4Bk2U3PBdUfldjbN4hYQjpFW6rL6XZAcSA8QOQfO01mjbdIRIUTnGhQbiamEKZrQF7aUdAsIYm6t4WWfroBoXGGppS3Y6__G2pWX3_PZkFCQevdVf6v55WdOkgc_-6KkV1D0M)
+
+Fig 3. Service Definition
+
+### Message Definition
+
+  
+
+Proto 3 is used to describe complex multilayer and extendable data structures of messages. In the message definition, each field has a name, type, and unique numbered tag. The tag should not be changed during the use of the message, however, new fields can be added if required.
+
+Fig.4 contains definitions for the following messages used by COC services: RateRequest, RateResponse, Quote and INCOTERM. The RateResonse message definition specifies three fields, one for each piece of data included in this type of message.
+
+Proto 3 supports scalar, composite and enumeration field types. ProcessId is a [scalar type](https://developers.google.com/protocol-buffers/docs/proto3%23scalar), Quote is composite type while INCOTERM is enumeration.![](https://lh4.googleusercontent.com/SamEqTJCP7uR-pZ34Pc5ZkQpcNtnXwiakXrBGTEvPVrz5zXi56PmMEMFy1MlchBKZl2nOEufUDXFzSkHOBwE2iq7SLm1Cv7L7orOjwfPqu-jH86f0ScrNoillXQhsk_WBmcEDmZj)
+
+Fig. 4. Message Definition (Proto 3)
+
+  
+
+gRPC Protocol
+
+  
+
+SAF uses gRPC, an [open source](https://en.wikipedia.org/wiki/Open-source_software) [](https://en.wikipedia.org/wiki/Remote_procedure_call) RPC protocol. The protocol and software library were initially developed at [Google](https://en.wikipedia.org/wiki/Google) as its communication protocol [5]. gRPC supports load balancing, tracing, health checking and authentication. It is cross-platform and multilingual. At present it is supported in all modern programming languages: Go, Java, Node.js, C++, Ruby, etc. It will connect SAF services in and across data centers and connect devices, mobile applications and browsers to SAF remote services.
+
+The gRPC protocol can also be used to communicate with blockchain networks nodes including Ethereum [7,8] and Hyperledger Fabric [9].
+
+Most importantly, gRPC generates idiomatic client and server stubs for services using Proto 3 API as a source. Thus, SAF API will be automatically converted to fully functional Go, Java, etc programs simplifying the network programming and eliminating the need for parsing the messages defined in SAF API.
+
+Synchronous, Remote Call/Response Mechanism
+
+Communication between client and server using gRPC is synchronous: client calls server and waits for the return. Server processes request and responds with return or null message. Despite synchronous nature of the communication, SAF doesn't allow blocking of the client: server shall response on-line in short time. If processing requires longer time, service returns null message, process request offline and call service API of the client.
+
+  
+
+# 5. Implementation
+
+SAF doesn't prescribe how engagement services are implemented. The SAF framework can accommodate services created by various technologies. Any ‘on-cloud’ or ‘on- premises’ application which supports SAF API is a legitimate SAF Service. The following scenarios describe typical implementation of a SAF Service:
+
+  
+
+Scenario 1. Microservices
+
+Both actor and manager services can be implemented as a “microservice”. “Microservices” are an approach to distributed systems that promote the use of finely grained services with their own life cycles, which collaborate together.” [6] . Microservices with their own communication layer, business logic and databases match very well the requirements of SAF.
+
+There are many models for the deployment of SAF microservices: “on premise”, “public cloud”, “private cloud”, “software as a service”, etc
+
+Fig,1 presents a model, where all SAF services are deployed “on premise”:
+
+-   Exporter runs services that form EXPD Chain: EXPD Manager, EXPD Customs and EXPD Exporter in its own PC.
+    
+-   EXPD Shipper and COC Shipper services are deployed at the Shipper PC.
+    
+-   COC Manager and COC Shipping Line are deployed at the Shipping Line Data Centre
+    
+
+Scenario 2. Blockchains
+
+Both actor and manager services can be implemented as a Blockchain Decentralized Application (Dapp) , which consists of ‘smart contracts” : special programs which run on top of a blockchain database [7,8,9] and “frontend”: a channel that connects blockchain with the outside world.
+
+If services are implemented in the same blockchain, their ‘smart contracts” will communicate directly by calling each other. For example, COC Manager smart contract will calls methods on COC Shipping Line smart contract and visa versa (see Fig.5). Semantics of the Messages exchanged between the smart contracts shall adheres to SAF API.
+
+Actor services will perform as a “facade” for the Operating Systems using Dapp “front end” as a communication channel. For example, COC Export Terminal service will perform as “facade” for TOS. The service will use “front end’ as a channel for communication with the TOS (see Fig.5).,
+
+  
+  
+
+![](https://lh5.googleusercontent.com/4AYLFkIeEn4xotw_dEf06QOLehRezwjuoKqXMLWE3DPCzNJR5_3lNL_jklvQpjJ97csQjfHAsqQSx1hnfRMW2M45UCgBb-eSTeSa_AQnSc6n8bCOBMQORX2Op1cpKZuqJXgwmgaK)
+
+Fig. 5.. SAF Services Implemented as Blockchain Dapp
+
+  
+  
+
+Scenario 3. Hybrid of Microservices & Blockchains
+
+SAF API framework can be used to integrate multiple blockchain networks and microservices utilizing advantages of both technologies. For example, SAF microservices can utilize centralized Service Registry and Payment Processing blockchain applications.
+
+# 6. Conclusions
+
+SAF is an initiative to create an automation framework and shift from current human control to machine control operation. IIf adopted by industry, it should drastically increase level of automation and reduce IT cost.
+
+  
+
+# 7. References
+
+Commercial Cloudbase Integration Platforms
+
+1.GT NEXUS, INC:http://www.gtnexus.com/
+
+2.INTTRA INC: https://www.inttra.com/
+
+Smart Contracts
+
+3. Nick Szabo -- Smart Contracts: Building Blocks for Digital Markets,
+
+http://www.fon.hum.uva.nl/rob/Courses/InformationInSpeech/CDROM/Literature/LOTwinterschool2006/szabo.best.vwh.net/smart_contracts_2.html
+
+Proto 3 Interface Definition Language
+
+4.https://developers.google.com/protocol-buffers/docs/proto3
+
+gRPC Protocol
+
+5.https://grpc.io
+
+Microservices
+
+6. [http://microservices.io/patterns/microservices.html](http://microservices.io/patterns/microservices.html)
+
+Ethereum Blockchain
+
+7.[https://www.ethereum.org](https://www.ethereum.org)
+
+8.[https://medium.com/getamis/grpc-in-dapp-architecture-8c34125356c7](https://medium.com/getamis/grpc-in-dapp-architecture-8c34125356c7)
+
+Hyperledger Fabric Blockchain
+
+9.https://jira.hyperledger.org/browse/FAB-754
