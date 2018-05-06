@@ -1,8 +1,6 @@
 
 ## Sea-freight Automation Framework (SAF)
 
-### Alex Goussiatiner, Senior Port Consultant, Vancouver, Canada
-
 
 # 1. Introduction
 
