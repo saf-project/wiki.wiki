@@ -1,6 +1,6 @@
 
 
-Please permit your contributions to be under the CC0 license,  which makes your contributions have no rights reserved, putting them in the public domain. This will help to allow for the dissemination of information about Ethereum, the Ethereum ecosystem and Web 3 to the public, in a completely permissive manner. To state that you accept your contributions to be under a CC0 license, please add yourself to the list of external contributors [here](https://github.com/ethereum/wiki/wiki/CC0-license#list-of-contributors). Otherwise, without adding yourself to the list, your contributions will be all rights reserved. 
+Please permit your contributions to be under the CC0 license,  which makes your contributions have no rights reserved, putting them in the public domain. This will help to allow for the dissemination of information about Sea-Freight Automation Framework in a completely permissive manner. To state that you accept your contributions to be under a CC0 license, please add yourself to the list of external contributors [here](https://github.com/saf-project/wiki/wiki/CC0-license#list-of-contributors). Otherwise, without adding yourself to the list, your contributions will be all rights reserved. 
 
 ***
 #### External Contributor example
@@ -10,4 +10,4 @@ Please permit your contributions to be under the CC0 license,  which makes your 
 
 #### List of contributors
 
-- Alex Goussaitiner, agoussia, Email:agoussia@yahoo.com
+- Alex Goussaitiner, agoussia, agoussia@yahoo.com
