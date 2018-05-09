@@ -232,7 +232,7 @@ SAF identifies  catalog of  the  engagements required for  the sea-freight opera
 
 
 				 \
-
+![]wiki/Screen Shot 2018-04-03 at 6.04.43 PM.png
 
 
 # 3.Engagement Chain Pattern
