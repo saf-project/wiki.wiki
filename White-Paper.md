@@ -91,7 +91,7 @@ Sea-freight Automation Framework (SAF)  is an "open source" initiative to introd
   </tr>
   <tr>
    <td>
-<h1>Incommensurable User Interfaces for online services</h1>
+Incommensurable User Interfaces for online services
 
 
    </td>
@@ -221,8 +221,7 @@ However to achieve the engagement target milestone additional actors are require
 </table>
 
 
-** \
-Table 2. COC Engagement Promises**
+**Table 2. COC Engagement Promises**
 
 Catalog Of Engagements
 
@@ -407,10 +406,6 @@ The following table summarises responsibilities of Engagement actor and manager 
 
 
 **Table 4. Service Responsibilities**
-
- 	 \
-					 \
-					
 
 
 # 4. SAF APIs
