@@ -476,11 +476,11 @@ SAF is an initiative to create an automation framework and shift from current hu
 
 1. GT NEXUS, INC: http://www.gtnexus.com/
 2. INTTRA INC: https://www.inttra.com/
-3. Nick Szabo -- Smart Contracts: Building Blocks for Digital Markets: 
+3. Nick Szabo, Smart Contracts: Building Blocks for Digital Markets: 
 http://www.fon.hum.uva.nl/rob/Courses/InformationInSpeech/CDROM/Literature/LOTwinterschool2006/szabo.best.vwh.net/smart_contracts_2.html
 4. Proto 3 Interface Definition Language: https://developers.google.com/protocol-buffers/docs/proto3
 5. gRPC Protocol: https://grpc.io
-6. Microservices http://microservices.io/patterns/microservices.html
-7. Ethereum Blockchain https://www.ethereum.org](https://www.ethereum.org
-8. grpc-in-dapp: https://medium.com/getamis/grpc-in-dapp-architecture-8c34125356c7
+6. Microservices:  http://microservices.io/patterns/microservices.html
+7. Ethereum Blockchain:  https://www.ethereum.org](https://www.ethereum.org
+8. gRpc in Dapp: https://medium.com/getamis/grpc-in-dapp-architecture-8c34125356c7
 9. Hyperledger Fabric Blockchain: https://jira.hyperledger.org/browse/FAB-754
