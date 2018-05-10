@@ -474,37 +474,13 @@ SAF is an initiative to create an automation framework and shift from current hu
 
 ## 7.Further Reading
 
-
-_Commercial Cloudbase Integration Platforms_
-
-1.GT NEXUS, INC:http://www.gtnexus.com/
-
+1.GT NEXUS, INC: http://www.gtnexus.com/
 2.INTTRA INC: https://www.inttra.com/
-
-_Smart Contracts_
-
-3. Nick Szabo -- Smart Contracts: Building Blocks for Digital Markets,
-
+3. Nick Szabo -- Smart Contracts: Building Blocks for Digital Markets: 
 http://www.fon.hum.uva.nl/rob/Courses/InformationInSpeech/CDROM/Literature/LOTwinterschool2006/szabo.best.vwh.net/smart_contracts_2.html
-
-_Proto 3 Interface Definition Language_
-
-4.https://developers.google.com/protocol-buffers/docs/proto3
-
-gRPC Protocol
-
-5.https://grpc.io
-
-_Microservices_
-
-6.[ http://microservices.io/patterns/microservices.html](http://microservices.io/patterns/microservices.html)
-
-_Ethereum Blockchain_
-
-7.[https://www.ethereum.org](https://www.ethereum.org)
-
-8.[https://medium.com/getamis/grpc-in-dapp-architecture-8c34125356c7](https://medium.com/getamis/grpc-in-dapp-architecture-8c34125356c7)
-
-_Hyperledger Fabric Blockchain_
-
-9.https://jira.hyperledger.org/browse/FAB-754
+4.Proto 3 Interface Definition Language: https://developers.google.com/protocol-buffers/docs/proto3
+5.gRPC Protocol: https://grpc.io
+6.Microservices http://microservices.io/patterns/microservices.html
+7. Ethereum Blockchain https://www.ethereum.org](https://www.ethereum.org
+8. grpc-in-dapp: https://medium.com/getamis/grpc-in-dapp-architecture-8c34125356c7
+9.Hyperledger Fabric Blockchain: https://jira.hyperledger.org/browse/FAB-754
