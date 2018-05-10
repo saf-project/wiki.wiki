@@ -1,6 +1,38 @@
 
 # Sea-freight Automation Framework (SAF)
 
+
+
+Table of Contents
+=================
+
+   * [Sea-freight Automation Framework (SAF)](#sea-freight-automation-framework-saf)
+      * [1. Introduction](#1-introduction)
+      * [2.  Concept of Engagement](#2--concept-of-engagement)
+         * [Definition of Engagement](#definition-of-engagement)
+         * [Engagement Types](#engagement-types)
+         * [Catalog Of Engagements](#catalog-of-engagements)
+      * [3.Engagement Chain Pattern](#3engagement-chain-pattern)
+         * [Engagement  Chain](#engagement--chain)
+         * [Service Discovery](#service-discovery)
+         * [Creation of the Engagement Process](#creation-of-the-engagement-process)
+         * [Performing Tasks on Behalf of the Actors](#performing-tasks-on-behalf-of-the-actors)
+         * [Contract Data Objects](#contract-data-objects)
+         * [Engagement Process Ledger](#engagement-process-ledger)
+         * [Facade](#facade)
+         * [Controlling Message Queue](#controlling-message-queue)
+         * [Handling Delays](#handling-delays)
+         * [Inter-Chain Communication](#inter-chain-communication)
+      * [4. SAF APIs](#4-saf-apis)
+         * [Service API](#service-api)
+         * [Message  Definition](#message--definition)
+         * [gRPC Protocol](#grpc-protocol)
+      * [5. Implementation](#5-implementation)
+         * [Scenario 1. Microservices](#scenario-1-microservices)
+         * [Scenario 2. Blockchains](#scenario-2-blockchains)
+         * [Scenario 3. Hybrid of Microservices &amp; Blockchains](#scenario-3-hybrid-of-microservices--blockchains)
+      * [6. Conclusions](#6-conclusions)
+      * [7.Further Reading](#7further-reading)
 ## 1. Introduction
 
 The current supply chain operations and information technology paradigm can be characterized as follows:
@@ -282,11 +314,11 @@ Manager services keep track of communications related to the engagement process 
 
 Processes  exchange data amongst themselves. This is done by communication  between services representing  the same actor. For example, Shipper Application contains two SAF services: EXPD Shipper and COC Shipper (see Fig. 1).  Shipper enters Customs Export Declaration Number in COC Shipper. The service communicates  with  EXPD Shipper, receives complete description of the goods , gross weight, etc,  forms a message  and sends the message  to COC Manager to obtain quotation from Shipping Line.  COC Shipper uses the declaration data also at the later stage to make  container booking.
 
-**Payment Processing**
+### Payment Processing
 
 Upon receiving certain milestones in the Engagement process, Manager service automatically generates and sends invoice to the 'payer' actor service. It follows predefined control process if notification of payment has not received after the due time. If  Engagement services are  implemented  using blockchain Manager service facilitates cryptocurrency exchanges between actor service. 
 
-The following table summarises responsibilities of Engagement actor and manager services:
+The following table summarizes responsibilities of Engagement actor and manager services:
 
 
 <table>
