@@ -248,8 +248,7 @@ Actor service- semi-automated application (some user tasks). The application sup
 Engagement  chain is a temporary group of  services participating in an engagement process. It consists of one manager service and multiple actor services (one per actor).  Chain is established dynamically every time new engagement process is created. The chain  becomes depreciated whenever the engagement process terminates.
 
 
-![](https://lh6.googleusercontent.com/1204MN5ivwjvpsLu9FQLskkZZIjRViLfNS9enZAL-M9g15IAn_TUy7MlOt5dVnazpXBDP3v1TAFCF090hWvy1DXnHOwvPmBJIRGxibLnmLotKTWOzOjWiNwsJI6EbqxoIWcbuxTL)
-
+![](../images/wp_1.png)
 
 
 **Example. Export Declaration  Chain (EXPD).**
