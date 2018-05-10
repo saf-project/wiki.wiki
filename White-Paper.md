@@ -1,9 +1,7 @@
 
-## Sea-freight Automation Framework (SAF)
+# Sea-freight Automation Framework (SAF)
 
-### Alex Goussiatiner, Senior Port Consultant, Vancouver, Canada
-
-# 1. Introduction
+## 1. Introduction
 
 The current supply chain operations and information technology paradigm can be characterized as follows:
 
@@ -109,7 +107,7 @@ erfaces for all online services
 **Table 1. SAF**
 
 
-# 2.  Concept of Engagement
+## 2.  Concept of Engagement
 
 
 ### Definition of Engagement
@@ -214,7 +212,7 @@ SAF identifies  catalog of  the  engagements required for  the sea-freight opera
 
 ![](https://github.com/saf-project/wiki/blob/master/images/wp_eng_table.png)
 
-# 3.Engagement Chain Pattern
+## 3.Engagement Chain Pattern
 
 ### Engagement  Chain
 
@@ -386,7 +384,7 @@ The following table summarises responsibilities of Engagement actor and manager 
 **Table 4. Service Responsibilities**
 
 
-# 4. SAF APIs
+## 4. SAF APIs
 
 
 ### Service API
@@ -433,7 +431,7 @@ Synchronous, Remote Call/Response Mechanism
 Communication between client and server using gRPC is synchronous: client calls server and  waits for the return. Server processes request and responds with return or null message. Despite synchronous nature of the communication, SAF doesn't allow blocking of the client: server shall response on-line in short time. If processing requires longer time, service returns null message, process request offline and call service API of the client.
 
 
-# 5. Implementation
+## 5. Implementation
 
 SAF doesn't prescribe how engagement services are implemented. The SAF framework can accommodate services created by various technologies. Any 'on-cloud' or 'on- premises' application which supports SAF API is a legitimate SAF Service.  The following scenarios describe typical implementation of a SAF Service:
 
@@ -469,12 +467,13 @@ Fig. 5.. SAF Services Implemented as Blockchain Dapp
 SAF API framework can be used  to integrate  multiple blockchain networks and microservices utilizing advantages of both technologies. For example, SAF microservices can utilize  centralized Service Registry and Payment Processing blockchain applications.
 
 
-# 6. Conclusions
+## 6. Conclusions
 
 SAF is an initiative to create an automation framework and shift from current human control to machine control operation. IIf adopted by industry, it should drastically increase level of automation and reduce  IT cost.
 
 
-# 7. References
+## 7.Further Reading
+
 
 _Commercial Cloudbase Integration Platforms_
 
