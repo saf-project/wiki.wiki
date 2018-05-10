@@ -426,7 +426,7 @@ Proto 3 supports scalar, composite and enumeration field types.  ProcessId  is a
 
 **Fig. 4.  Message Definition (Proto 3)**
 
-gRPC Protocol
+### gRPC Protocol
 
 SAF uses gRPC, an[ open source ](https://en.wikipedia.org/wiki/Open-source_software)RPC protocol. The  protocol and software library were initially developed at[ Google](https://en.wikipedia.org/wiki/Google) as its communication protocol [5]. gRPC supports  load balancing, tracing, health checking and authentication. It is cross-platform and multilingual. At present it is supported in all modern programming languages: Go, Java, Node.js, C++, Ruby, etc. It will  connect SAF  services in and across data centers and connect devices, mobile applications and browsers to SAF remote services.
 
@@ -443,7 +443,7 @@ Communication between client and server using gRPC is synchronous: client calls 
 
 SAF doesn't prescribe how engagement services are implemented. The SAF framework can accommodate services created by various technologies. Any 'on-cloud' or 'on- premises' application which supports SAF API is a legitimate SAF Service.  The following scenarios describe typical implementation of a SAF Service:
 
-Scenario 1. Microservices
+### Scenario 1. Microservices
 
 Both actor and manager services can be implemented as a "microservice".  "Microservices" are an approach to distributed systems that promote the use of finely  grained services with their own life cycles, which collaborate together." [6] . Microservices with their own communication layer,  business logic and databases match very well the requirements of SAF.
 
@@ -457,7 +457,7 @@ Fig,1 presents a model, where all SAF services are  deployed  "on premise":
 *   EXPD Shipper and COC Shipper services are deployed at the Shipper PC.
 *   COC Manager and COC Shipping Line are deployed at the Shipping Line Data Centre
 
-Scenario 2. Blockchains
+### Scenario 2. Blockchains
 
 Both actor and  manager services can be implemented as a Blockchain Decentralized Application (Dapp) , which consists of 'smart contracts" : special programs which run on top of a blockchain database [7,8,9] and "frontend": a  channel that connects blockchain with the outside world.
 
@@ -479,7 +479,7 @@ Fig. 5.. SAF Services Implemented as Blockchain Dapp
   
 
 
-Scenario 3. Hybrid of Microservices & Blockchains
+### Scenario 3. Hybrid of Microservices & Blockchains
 
 SAF API framework can be used  to integrate  multiple blockchain networks and microservices utilizing advantages of both technologies. For example, SAF microservices can utilize  centralized Service Registry and Payment Processing blockchain applications.
 
