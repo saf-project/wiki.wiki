@@ -1,25 +1,16 @@
 
-
-
-
-
-
 ## Sea-freight Automation Framework (SAF)
 
-
 ### Alex Goussiatiner, Senior Port Consultant, Vancouver, Canada
-
 
 # 1. Introduction
 
 The current supply chain operations and information technology paradigm can be characterized as follows:
 
 
-
 *   _Human Control Supply Chain Processes and Manual User Tasks_
 
 Processes automation used in an individual Operating System does not span outside of the operating systems to  automate processes with multiple supply chain participants._ _Existing supply chain business processes require execution of manual repetitive user tasks related to commencing, execution and closure of various shipping contracts and agreements. It includes phone calls, emails, entering data in various WEB forms, filing documents, recording execution of the contracts, tracking cargo, etc
-
 
 
 *   _Large Monolithic Platforms_
@@ -31,13 +22,11 @@ This assessment is applicable to Operating Systems, which support an internal op
 It also applies to Integration Platforms, which support integration amongst operating systems and individual web clients: Commercial Cloudbase Integration Platforms [1][2], Port Community Systems (PCS), e-Payment Gateway Platforms, etc
 
 
-
 *   _Process "Silos"_
 
 Business processes are executed in "process silos".  For instances, Customs Declaration Process is executed in the  "silo" of  Exporter Shipping Platform and Customs Single Window, export booking process is executed in the "silo" of Shipping Line or Commercial Export Booking Platform,  Vessel Booking process  is executed in silo of PCS, vehicle booking and delivery order processes  are  executed in silo of TOS,  etc.
 
  As a result,  processes are not sharing data, there is no clear data visibility for the entire supply chain and  participants often are obliged to re-enter data.
-
 
 
 *   _Incommensurable  User Interfaces_
@@ -227,13 +216,7 @@ Catalog Of Engagements
 
 SAF identifies  catalog of  the  engagements required for  the sea-freight operations. Each item in the catalog is attributed by code, engagement type and participating actors  (see Table 3.)
 
-
-![](https://lh4.googleusercontent.com/0Z4VMgWY6VI3VedVhrhamxYWkOxy5MrbT13RVdR-KuW9ap4ulBHvvmS6Ap775YVT0ksB52JUxRKl5Y06ZJeQGGXnmnltjZKZjKEdNE-cMdnlPu6GY-JQmuJY_wJlURrsJfhlimV3)
-
-
-				 \
-![]wiki/Screen Shot 2018-04-03 at 6.04.43 PM.png
-
+![](https://github.com/saf-project/wiki/blob/master/images/wp_eng_table.png)
 
 # 3.Engagement Chain Pattern
 
@@ -248,7 +231,7 @@ Actor service- semi-automated application (some user tasks). The application sup
 Engagement  chain is a temporary group of  services participating in an engagement process. It consists of one manager service and multiple actor services (one per actor).  Chain is established dynamically every time new engagement process is created. The chain  becomes depreciated whenever the engagement process terminates.
 
 
-![](../images/wp_1.png)
+![](https://github.com/saf-project/wiki/blob/master/images/wp_1.png)
 
 
 **Example. Export Declaration  Chain (EXPD).**
@@ -416,16 +399,15 @@ Application programming interface (API) is an agreement between the  service and
 
  SAF defines one  API for each service. SAF services play both client and server role. For instance,  EXPD Customs uses EXPD Manager API to call EXPD Manager Services and visa versa  (See Fig.2 ).
 
-![](https://lh5.googleusercontent.com/4P8bdEbA8Ro8oHprgGkKENe3yBBsy7JdvhoZQmvjrr70f8ge_WmlyQztarsGwiUcbY9VLt6RbugVzVJFUr_ZY1EQO0G_7Mp7xQ_DrJSXuK4LOIH8S2A9FxCiADlWDfw7S5wZ_mUc)
 
+![](https://github.com/saf-project/wiki/blob/master/images/wp_service_api.png)
 
 SAF  APIs use [Protocol Buffers](https://github.com/google/protobuf) (Google's open source data interchange format) ** **version 3  (Proto 3) as their Interface Definition Language (IDL) to define the API interface and the structure of the payload messages. The APIs precisely define methods that clients can call , as well as parameter and return messages for the methods. 
 
 For example, Fig,3 contains fragment of  the Service Definition for the COC Manager written in Proto 3.
 
- 
 
-![](https://lh6.googleusercontent.com/TMU4Bk2U3PBdUfldjbN4hYQjpFW6rL6XZAcSA8QOQfO01mjbdIRIUTnGhQbiamEKZrQF7aUdAsIYm6t4WWfroBoXGGppS3Y6__G2pWX3_PZkFCQevdVf6v55WdOkgc_-6KkV1D0M)
+![](https://github.com/saf-project/wiki/blob/master/images/wp_service_def.png)
 
 **Fig 3. Service Definition**
 
@@ -438,8 +420,9 @@ Fig.4 contains definitions for the following  messages used by COC services: Rat
 
 Proto 3 supports scalar, composite and enumeration field types.  ProcessId  is a[ scalar type](https://developers.google.com/protocol-buffers/docs/proto3%23scalar), Quote is composite type while INCOTERM is enumeration.
 
- 
-![](https://lh6.googleusercontent.com/TMU4Bk2U3PBdUfldjbN4hYQjpFW6rL6XZAcSA8QOQfO01mjbdIRIUTnGhQbiamEKZrQF7aUdAsIYm6t4WWfroBoXGGppS3Y6__G2pWX3_PZkFCQevdVf6v55WdOkgc_-6KkV1D0M)
+
+
+![](https://github.com/saf-project/wiki/blob/master/images/wp_message_def.png)
 
 **Fig. 4.  Message Definition (Proto 3)**
 
@@ -488,7 +471,8 @@ Actor services  will perform as a "facade" for the Operating Systems using Dapp 
    <td>
 
 
-![](https://lh5.googleusercontent.com/4AYLFkIeEn4xotw_dEf06QOLehRezwjuoKqXMLWE3DPCzNJR5_3lNL_jklvQpjJ97csQjfHAsqQSx1hnfRMW2M45UCgBb-eSTeSa_AQnSc6n8bCOBMQORX2Op1cpKZuqJXgwmgaK)
+
+![](https://github.com/saf-project/wiki/blob/master/images/wp_impl.png)
 
 Fig. 5.. SAF Services Implemented as Blockchain Dapp
 
