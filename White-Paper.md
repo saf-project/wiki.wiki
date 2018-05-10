@@ -81,8 +81,6 @@ Sea-freight Automation Framework (SAF)  is an "open source" initiative to introd
   <tr>
    <td>
 Incommensurable User Interfaces for online services
-
-
    </td>
    <td>Unified  user Int
 <p>
@@ -135,7 +133,7 @@ SAF identifies types of repetitive sea freight engagements requiring communicati
 
 Target milestone for the engagement :  "export declaration approved by Customs". Actors are Exporter, country Customs service and Shipper. Promises 0f the actors in this engagement types must be in compliance with country customs regulations and should follow rules for particular cargo type and country of destination. In general terms, exporters provides export declaration and additional documents required, customs evaluate the declaration then accept or refuse the export. If declaration is accepted, it gets communicated to shipper.
 
-**Example:  Contract Of Carriage (COC)-FCL Shipping Engagement **
+**Example:  Contract Of Carriage (COC)-FCL Shipping Engagement**
 
 Full container load (FCL) shipping is a "door to door" sea-freight concept. Containers are sealed at the origin and opened at the destination. Therefore the target milestone for this engagement  is a  "full container arrived at the destination". 
 
@@ -144,8 +142,6 @@ Main actors in the engagement are shipper, shipping line, trucking company, rail
 There exist a  number of types of BOLs. For instance,  "To a named person or consignee" - that a person alone will be able to collect the goods at the destination against presentation  of the original BOL ("Straight" BOL). 
 
 For this BOL type, standard shipper's promises are as follows:
-
-
 
 *   Transport empty container from empty depot to exporter premises
 *   Load cargo inside container
@@ -212,7 +208,7 @@ However to achieve the engagement target milestone additional actors are require
 
 **Table 2. COC Engagement Promises**
 
-Catalog Of Engagements
+### Catalog Of Engagements
 
 SAF identifies  catalog of  the  engagements required for  the sea-freight operations. Each item in the catalog is attributed by code, engagement type and participating actors  (see Table 3.)
 
@@ -220,7 +216,7 @@ SAF identifies  catalog of  the  engagements required for  the sea-freight opera
 
 # 3.Engagement Chain Pattern
 
-Engagement  Chain
+### Engagement  Chain
 
 Service is autonomous application, which performs one well defined function and is available on the Internet.
 
@@ -244,23 +240,23 @@ The Chain consist of  a manager service COC Manager, actor services for parties 
 
 Manager and Actor Services Responsibilities
 
-**Service Discovery**
+### Service Discovery
 
 SAF network of  independent services should  be in constant evolution: services will startup and shutdown, and the service network location (IP address and port) will be  changing due to  upgrades.  However SAF services  will be able to find each other and form engagement chains.
 
 To accomplish this, SAF needs a centralized service registry (SAF SR) - a database containing the network location of active services. A service instance will register its network location and refresh its registration periodically.  Registration is removed by either delete request or by instance registration timing out.
 
-**Creation of the Engagement Process**
+### Creation of the Engagement Process
 
 Manager service records the creation of the engagement process and assigns a unique process  identifier. This  ID is used in all further communications between actors and manager services. The process is created when parties agree to cooperate to execute the engagement. For instance, COC Manager creates COC engagement process after receiving booking  confirmation message from COC Shopping Line.
 
-**Performing Tasks on Behalf of the Actors**
+### Performing Tasks on Behalf of the Actors
 
 The engagement manager and actor services perform automatic tasks on behalf of the participating actors. It replaces 'user' tasks, performed by human users.
 
 For instance , COC Manager performs  automatic lookup of  the applicable shipping rate on behalf of a Shipping Line and responds to CCC Shipper service by sending Quotation message.
 
-**Contract Data Objects**
+### Contract Data Objects
 
 Execution of engagement process is governed by the terms and conditions of the contracts between participating actors. SAF Manager services maintain data objects containing parameters of the contracts and  type of messages exchanged during the execution.
 
@@ -268,23 +264,23 @@ The contract data objects are communicated between services when required. For i
 
 Upon request SAF services produce a document containing text of the Contract. For Example, COC Consignee  produce "Bill Of Lading" in pdf format.  
 
-**Engagement Process Ledger**
+### Engagement Process Ledger
 
 Manager service database maintains a record of the current state of the engagement process as well as a Ledger:  immutable records of all messages received and sent by the services during process execution.
 
-**Facade**
+### Facade
 
 Actor services perform as facade for traditional operating systems such as customs single window, shipping line platform, terminal operating system (TOS), etc. For example, EXPD Customs service performs as a facade for customs single window system. It receives SAF defined messages from EXPD Manager converts and sends it to Customs Single Window platform in a format  required by the Customs Authority. Similarly COC Export Terminal   and COC  Import Terminal Services perform as facades for Terminal Operating System.
 
-**Controlling Message Queue**
+### Controlling Message Queue
 
 If for any reason message cannot be delivered to the destination  service , the service must be able to store the message and resend it when the destination becomes available.
 
-**Handling Delays**
+### Handling Delays
 
 Manager services keep track of communications related to the engagement process and intervene if there are delays. For example: COC Manager sends a Booking Request Message to the COC Shipper. If the response from the COC Shipping Line has not arrived within 24 hrs, COC Manager sends an email notification to the Shipping Line contact. After two email notifications, if no response, Manager closes the COC process.
 
-**Inter-Chain Communication**
+### Inter-Chain Communication
 
 Processes  exchange data amongst themselves. This is done by communication  between services representing  the same actor. For example, Shipper Application contains two SAF services: EXPD Shipper and COC Shipper (see Fig. 1).  Shipper enters Customs Export Declaration Number in COC Shipper. The service communicates  with  EXPD Shipper, receives complete description of the goods , gross weight, etc,  forms a message  and sends the message  to COC Manager to obtain quotation from Shipping Line.  COC Shipper uses the declaration data also at the later stage to make  container booking.
 
@@ -402,7 +398,7 @@ Application programming interface (API) is an agreement between the  service and
 
 ![](https://github.com/saf-project/wiki/blob/master/images/wp_service_api.png)
 
-SAF  APIs use [Protocol Buffers](https://github.com/google/protobuf) (Google's open source data interchange format) ** **version 3  (Proto 3) as their Interface Definition Language (IDL) to define the API interface and the structure of the payload messages. The APIs precisely define methods that clients can call , as well as parameter and return messages for the methods. 
+SAF  APIs use Protocol  (Google's open source data interchange format) version 3  (Proto 3) as their Interface Definition Language (IDL) to define the API interface and the structure of the payload messages. The APIs precisely define methods that clients can call , as well as parameter and return messages for the methods. 
 
 For example, Fig,3 contains fragment of  the Service Definition for the COC Manager written in Proto 3.
 
@@ -420,15 +416,13 @@ Fig.4 contains definitions for the following  messages used by COC services: Rat
 
 Proto 3 supports scalar, composite and enumeration field types.  ProcessId  is a[ scalar type](https://developers.google.com/protocol-buffers/docs/proto3%23scalar), Quote is composite type while INCOTERM is enumeration.
 
-
-
 ![](https://github.com/saf-project/wiki/blob/master/images/wp_message_def.png)
 
 **Fig. 4.  Message Definition (Proto 3)**
 
 ### gRPC Protocol
 
-SAF uses gRPC, an[ open source ](https://en.wikipedia.org/wiki/Open-source_software)RPC protocol. The  protocol and software library were initially developed at[ Google](https://en.wikipedia.org/wiki/Google) as its communication protocol [5]. gRPC supports  load balancing, tracing, health checking and authentication. It is cross-platform and multilingual. At present it is supported in all modern programming languages: Go, Java, Node.js, C++, Ruby, etc. It will  connect SAF  services in and across data centers and connect devices, mobile applications and browsers to SAF remote services.
+SAF uses gRPC, an open source  protocol. The  protocol and software library were initially developed at[ Google](https://en.wikipedia.org/wiki/Google) as its communication protocol [5]. gRPC supports  load balancing, tracing, health checking and authentication. It is cross-platform and multilingual. At present it is supported in all modern programming languages: Go, Java, Node.js, C++, Ruby, etc. It will  connect SAF  services in and across data centers and connect devices, mobile applications and browsers to SAF remote services.
 
 The gRPC protocol can  also be used to communicate with blockchain networks nodes including Ethereum [7,8]  and Hyperledger Fabric [9].
 
@@ -450,9 +444,6 @@ Both actor and manager services can be implemented as a "microservice".  "Micros
 There are many models for the deployment of SAF microservices:  "on premise",  "public  cloud",  "private cloud", "software  as a service", etc
 
 Fig,1 presents a model, where all SAF services are  deployed  "on premise":
-
-
-
 *   Exporter runs services that form EXPD Chain:  EXPD Manager, EXPD Customs and EXPD Exporter in its own PC.  
 *   EXPD Shipper and COC Shipper services are deployed at the Shipper PC.
 *   COC Manager and COC Shipping Line are deployed at the Shipping Line Data Centre
@@ -464,12 +455,6 @@ Both actor and  manager services can be implemented as a Blockchain Decentralize
 If  services are implemented in the same blockchain,  their 'smart contracts"  will communicate directly by  calling each other.  For example, COC Manager smart contract will calls  methods  on COC Shipping Line smart contract  and visa versa (see Fig.5).  Semantics of the Messages exchanged between the smart contracts  shall adheres to SAF API.
 
 Actor services  will perform as a "facade" for the Operating Systems using Dapp  "front end" as a communication channel. For example,  COC Export Terminal service will perform as "facade" for TOS. The service will use "front end' as a channel for communication with the TOS (see Fig.5).,
-
-
-<table>
-  <tr>
-   <td>
-
 
 
 ![](https://github.com/saf-project/wiki/blob/master/images/wp_impl.png)
@@ -524,6 +509,3 @@ _Ethereum Blockchain_
 _Hyperledger Fabric Blockchain_
 
 9.https://jira.hyperledger.org/browse/FAB-754
-
-
-<!-- GD2md-html version 1.0β11 -->
