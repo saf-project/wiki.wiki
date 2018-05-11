@@ -2,11 +2,11 @@
 # Sea-freight Automation Framework (SAF)
 
 
-
 Table of Contents
 =================
 
    * [Sea-freight Automation Framework (SAF)](#sea-freight-automation-framework-saf)
+   * [Table of Contents](#table-of-contents)
       * [1. Introduction](#1-introduction)
       * [2.  Concept of Engagement](#2--concept-of-engagement)
          * [Definition of Engagement](#definition-of-engagement)
@@ -14,25 +14,28 @@ Table of Contents
          * [Catalog Of Engagements](#catalog-of-engagements)
       * [3.Engagement Chain Pattern](#3engagement-chain-pattern)
          * [Engagement  Chain](#engagement--chain)
-         * [Service Discovery](#service-discovery)
-         * [Creation of the Engagement Process](#creation-of-the-engagement-process)
-         * [Performing Tasks on Behalf of the Actors](#performing-tasks-on-behalf-of-the-actors)
-         * [Contract Data Objects](#contract-data-objects)
-         * [Engagement Process Ledger](#engagement-process-ledger)
-         * [Facade](#facade)
-         * [Controlling Message Queue](#controlling-message-queue)
-         * [Handling Delays](#handling-delays)
-         * [Inter-Chain Communication](#inter-chain-communication)
+         * [Manager and Actor Services Responsibilities](#manager-and-actor-services-responsibilities)
+            * [Service Discovery](#service-discovery)
+            * [Creation of the Engagement Process](#creation-of-the-engagement-process)
+            * [Performing Tasks on Behalf of the Actors](#performing-tasks-on-behalf-of-the-actors)
+            * [Engagement Process Ledger](#engagement-process-ledger)
+            * [Facade Pattern](#facade-pattern)
+            * [Controlling Message Queue](#controlling-message-queue)
+            * [Handling Delays](#handling-delays)
+            * [Inter-Chain Communication](#inter-chain-communication)
+            * [Payment Processing](#payment-processing)
       * [4. SAF APIs](#4-saf-apis)
          * [Service API](#service-api)
          * [Message  Definition](#message--definition)
          * [gRPC Protocol](#grpc-protocol)
       * [5. Implementation](#5-implementation)
-         * [Scenario 1. Microservices](#scenario-1-microservices)
+         * [Scenario 1. CE](#scenario-1-ce)
          * [Scenario 2. Blockchains](#scenario-2-blockchains)
          * [Scenario 3. Hybrid of Microservices &amp; Blockchains](#scenario-3-hybrid-of-microservices--blockchains)
       * [6. Conclusions](#6-conclusions)
       * [7.Further Reading](#7further-reading)
+
+	  
 ## 1. Introduction
 
 The current supply chain operations and information technology paradigm can be characterized as follows:
@@ -112,9 +115,7 @@ Sea-freight Automation Framework (SAF)  is an "open source" initiative to introd
    <td>
 Incommensurable User Interfaces for online services
    </td>
-   <td>Unified  user Int
-<p>
-erfaces for all online services
+   <td>Unified  user interfaces for all online services
    </td>
   </tr>
   <tr>
@@ -136,7 +137,7 @@ erfaces for all online services
 </table>
 
 
-**Table 1. SAF**
+**Table 1. Paradigm Shift**
 
 
 ## 2.  Concept of Engagement
@@ -146,7 +147,7 @@ erfaces for all online services
 
 SAF engagement concept derives from the concept of "smart contracts" used in 'blockchains". As defined by Nick Szabo [3] : "Smart contract: A set of promises, including protocols within  which the parties perform on the other promises. The protocols are usually implemented with programs on a computer network, or in other forms of digital electronics, thus these contracts are "smarter" than their paper-based ancestors. No use of artificial intelligence is implied."
 
-Engagement is simply a set of promises  by actors in shipping  processes  to handle a particular asset: a shipping container, conventional (general cargo) consignment, export declaration, marine vessel.  Realization  of the promises leads to achieving  a certain target milestone event such as "export declaration is accepted", "container arrived"  (at  marine container terminal) , "vessel departed".
+Engagement is simply a set of promises  by actors in shipping  processes  to handle a particular asset: a shipping container, conventional (general cargo) consignment, export declaration, marine vessel.  Realization  of the promises leads to achieving  a certain target milestone event such as "export declaration is accepted", "container arrived"  (at  marine container terminal) , "vessel departed". In this content the term "engagement" will also be used to describe process of fulfilling the promises and achieving the target milestone.
 
 Actor is a person, company or government agency , which performs a particular "business role" in shipping processes e.g.:  "Shipper", "Shipping Line", "Consignee", "Export Marine Terminal Operator", "Import Marine Terminal Operator", "Empty Depot Operator", "Weighing Station Operator", "Customs", "Trucking Company", etc. The definition extends to companies performing  as an agent on behalf of  its clients: customs brokers, freight forwarders, etc
 
@@ -157,19 +158,27 @@ Promises are identified in the formal contracts such as "contract of carriage" ,
 
 ### Engagement Types
 
-SAF identifies types of repetitive sea freight engagements requiring communication between actors: Export Declaration (EXPD) , Contract Of Carriage (COC),  Trucking Services (TRS), Import Declaration (IMPD, etc. 
+SAF identifies types of repetitive sea freight engagements requiring communication between actors: Customs Export Declaration (CE) , Container Carriage (CC),  Trucking Transport (TT), Customs Import Declaration (CI), etc. 
 
-**Example:  Export Declaration Engagement (EXPD)**
+**Example: Customs Export Declaration  (CE)**
 
-Target milestone for the engagement :  "export declaration approved by Customs". Actors are Exporter, country Customs service and Shipper. Promises 0f the actors in this engagement types must be in compliance with country customs regulations and should follow rules for particular cargo type and country of destination. In general terms, exporters provides export declaration and additional documents required, customs evaluate the declaration then accept or refuse the export. If declaration is accepted, it gets communicated to shipper.
+Target milestone for the engagement :  "export declaration approved by Customs". Actors are Exporter, country Customs service and Shipper. Promises of the actors in this engagement types must be in compliance with country customs regulations and should follow rules for particular cargo type and country of destination. In general terms, exporters provides export declaration and additional documents required, customs evaluate the declaration then accept or refuse the export. If declaration is accepted, it gets communicated to shipper.
 
-**Example:  Contract Of Carriage (COC)-FCL Shipping Engagement**
+**Example: Container Carriage (CC)**
 
-Full container load (FCL) shipping is a "door to door" sea-freight concept. Containers are sealed at the origin and opened at the destination. Therefore the target milestone for this engagement  is a  "full container arrived at the destination". 
+*Target Milestone*
 
-Main actors in the engagement are shipper, shipping line, trucking company, rail (if applicable) and consignee. Their promises are stated in the terms of conditions of the "contract of carriage" governed by Bill Of Lading (BOL).
+The engagement is applicable to Full container load (FCL) shipping, which is  a "door to door" sea-freight concept. Containers are sealed at the origin and opened at the destination. Therefore the target milestone for this engagement  is a  "full container arrived at the destination". 
 
-There exist a  number of types of BOLs. For instance,  "To a named person or consignee" - that a person alone will be able to collect the goods at the destination against presentation  of the original BOL ("Straight" BOL). 
+*Actors*
+
+Main actors in the engagement are shipper, shipping line, trucking company, rail (if applicable) and consignee. 
+
+*Promises*
+
+The actor promises are stated in the terms of conditions of the "contract of carriage" governed by Bill Of Lading (BOL).
+
+There exist a  number of types of BOLs: Port-To-Port Transport  (PTP),  Multimodal Transport (MMT), etc.  For "Port-To-Port" BOL Shipping Line(Carrier) undertakes carriage from the Port (Terminal) of Loading to the Port(Terminal) of Discharge. 
 
 For this BOL type, standard shipper's promises are as follows:
 
@@ -206,43 +215,385 @@ However to achieve the engagement target milestone additional actors are require
    </td>
   </tr>
   <tr>
-   <td rowspan="2" >Weighing Station Operator
-   </td>
-   <td>Weigh Container
-   </td>
-   <td>Weighing Station Operator Service contract with Shipper
-   </td>
-  </tr>
-  <tr>
-   <td>Send Weight Declaration to Shipping ??
-   </td>
-   <td>Weighing Station Operator Service contract with Shipper
-   </td>
-  </tr>
-  <tr>
-   <td rowspan="2" >Export Marine Terminal Operator
+   <td rowspan="2" >Port(Terminal) of Loading
    </td>
    <td>Accept Export Container
    </td>
-   <td>Terminal Service Contract with Shipping Line
+   <td>Stevedoring and Terminal Services Agreement
    </td>
   </tr>
   <tr>
    <td>Send  "Container Received" Notification to Shipping Line and Shipper
    </td>
-   <td>Terminal Service Contract with Shipping Line
+   <td>Stevedoring and Terminal Services Agreement
    </td>
   </tr>
+  
+  <tr>
+   <td rowspan="2" >Port(Terminal) of Unloading
+   </td>
+   <td>Discharge of containers from vessel to dock
+   </td>
+   <td>Stevedoring and Terminal Services Agreement
+   </td>
+  </tr>
+  <tr>
+   <td>Send Discharge Confirmation Messages to Shipping Line
+   </td>
+   <td>Stevedoring and Terminal Services Agreement
+   </td>
+  </tr>
+ 
 </table>
 
-
-**Table 2. COC Engagement Promises**
+**Table 2. CC Engagement Promises**
 
 ### Catalog Of Engagements
 
 SAF identifies  catalog of  the  engagements required for  the sea-freight operations. Each item in the catalog is attributed by code, engagement type and participating actors  (see Table 3.)
 
-![](https://github.com/saf-project/wiki/blob/master/images/wp_eng_table.png)
+
+<table>
+  <tr>
+   <td>
+   </td>
+   <td><strong>Exporter</strong>
+   </td>
+   <td><strong>Shipper</strong>
+   </td>
+   <td><strong>Customs</strong>
+   </td>
+   <td><strong>Shipping <br> Line</strong>
+   </td>
+   <td><strong>Consignee</strong>
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Customs Export <br> Declaration
+   </td>
+   <td>CE-EXP
+   </td>
+   <td>CE-SHP
+   </td>
+   <td>CE-CUS
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Customs Import <br> Declaration</strong>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>CI-CUS
+   </td>
+   <td>
+   </td>
+   <td>CI-CON
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Customs<br>Vessel Declaration
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>CV-SLN
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Container<br> Carriage</strong>
+   </td>
+   <td>
+   </td>
+   <td>CC-SHP
+   </td>
+   <td>
+   </td>
+   <td>CC-SLN
+   </td>
+   <td>CC-CON
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Road <br>Transport</strong>
+   </td>
+   <td>
+   </td>
+   <td>RD-SHP
+   </td>
+   <td>
+   </td>
+   <td>RD-SLN
+   </td>
+   <td>RD-CON
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Rail <br>Transport</strong>
+   </td>
+   <td>
+   </td>
+   <td>RL-SHP
+   </td>
+   <td>
+   </td>
+   <td>RL-SLN
+   </td>
+   <td>RL-CON
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Gross Mass <br>Verification</strong>
+   </td>
+   <td>
+   </td>
+   <td>VM-SHP
+   </td>
+   <td>
+   </td>
+   <td>VM-SLN
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr></strong>
+   <td><strong>Vessel <br>Call</strong>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>VC-CUS
+   </td>
+   <td>VC-SLN
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Stevedoring <br>Services</strong>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>ST-CUS
+   </td>
+   <td>ST-SLN
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Terminal <br>Services</strong>
+   </td>
+   <td>
+   </td>
+   <td>TS-SHP
+   </td>
+   <td>TS-CUS
+   </td>
+   <td>TS-SLN
+   </td>
+   <td>TS-CON
+   </td>
+  </tr>
+</table>
+
+---------
+
+<table>
+  <tr>
+   <td>
+   </td>
+   <td><strong>Weighing<br>Station</strong>
+   </td>
+   <td><strong>Empty <br>Depot</strong>
+   </td>
+   <td><strong>Trucking <br>Company</strong>
+   </td>
+   <td><strong>Rail<br>Carrier</strong>
+   </td>
+   <td><strong>Port</strong>
+   </td>
+   <td><strong>Terminal</strong>
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Customs Export<br> Declaration</strong>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Customs Import<br> Declaration</strong>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Customs
+Vessel <br>Declaration</strong>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>CV-POR
+   </td>
+   <td>CV-TRL
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Container<br> Carriage</strong>
+   </td>
+   <td>
+   </td>
+   <td>CC-EMD
+   </td>
+   <td>CC-TRC
+   </td>
+   <td>CC-RLC
+   </td>
+   <td>
+   </td>
+   <td>CC-TRL
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Road<br> Transport</strong>
+   </td>
+   <td>
+   </td>
+   <td>RD-EMD
+   </td>
+   <td>RD-TRC
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>RD-TRL
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Rail <br>Transport</strong>
+   </td>
+   <td>
+   </td>
+   <td>RL-EMD
+   </td>
+   <td>
+   </td>
+   <td>RL-RLC
+   </td>
+   <td>
+   </td>
+   <td>RL-TRL
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Gross Mass<br> Verification</strong>
+   </td>
+   <td>VM-WST
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>VM-TRL
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Vessel <br>Call</strong>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>VC-POR
+   </td>
+   <td>VC-TRL
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Stevedoring <br>Services</strong>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>ST-TRL
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Terminal <br>Services</strong>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>TS-TRL
+   </td>
+  </tr>
+</table>
+
+**Table 3. SAF Engagement Catalog**
+
 
 ## 3.Engagement Chain Pattern
 
@@ -250,9 +601,9 @@ SAF identifies  catalog of  the  engagements required for  the sea-freight opera
 
 Service is autonomous application, which performs one well defined function and is available on the Internet.
 
-Manager service - fully automated application (no user tasks) which tracks and controls execution of the engagement processes. For example,  COC Manager-an application controlling COC engagement process. 
+Manager service - fully automated application (no user tasks) which tracks and controls execution of the engagement processes. For example,  CC Manager-an application controlling Container Carriage (CC)  engagement. 
 
-Actor service- semi-automated application (some user tasks). The application support human machine interface and automate execution of an engagement processes on behalf of an actor. For example, COC Shipper - an application particIpating in COC engagement on behalf of a shipper.
+Actor service- semi-automated application (some user tasks). The application support human machine interface and automate execution of an engagement processes on behalf of an actor. For example, CC-SHP - an application particIpating in CC engagement on behalf of a shipper. Table 3 contains all actor services defined by SAF.
 
 Engagement  chain is a temporary group of  services participating in an engagement process. It consists of one manager service and multiple actor services (one per actor).  Chain is established dynamically every time new engagement process is created. The chain  becomes depreciated whenever the engagement process terminates.
 
@@ -260,33 +611,33 @@ Engagement  chain is a temporary group of  services participating in an engageme
 ![](https://github.com/saf-project/wiki/blob/master/images/wp_1.png)
 
 
-**Example. Export Declaration  Chain (EXPD).**
+**Example. Customs Export Declaration  Chain (CE).**
 
-EXPD Chain consist of  an  EXPD Manager  and three actor services: EXPD Exporter, EXPD Customs  and EXPD Shipper.
+CE Chain consist of  an  CE Manager  and three actor services: CE Exporter (CE-EXP), CE Shipper (CE-SHP) and CE Customs (CE-CUS) services.
 
-**Example. Contract of Carriage Chain (COC)**
+**Example. Contract of Carriage Chain (CC)**
 
-The Chain consist of  a manager service COC Manager, actor services for parties in the contract of carriage: COC Shipper and COC Shipping Line and number of additional representing actors participating in the shipping: trucking companies, weighing station operators, marine container terminals, etc
+The chain consist of  a manager service CC Manager and  services for the actors  in the engagement: CC Shipper (CC-SHP),CC Shipping Line (CC-SLN), CC Consignee (CC-CON), CC Empty Depot (CC-EMD), etc
 
-Manager and Actor Services Responsibilities
+### Manager and Actor Services Responsibilities
 
-### Service Discovery
+#### Service Discovery
 
 SAF network of  independent services should  be in constant evolution: services will startup and shutdown, and the service network location (IP address and port) will be  changing due to  upgrades.  However SAF services  will be able to find each other and form engagement chains.
 
 To accomplish this, SAF needs a centralized service registry (SAF SR) - a database containing the network location of active services. A service instance will register its network location and refresh its registration periodically.  Registration is removed by either delete request or by instance registration timing out.
 
-### Creation of the Engagement Process
+#### Creation of the Engagement Process
 
 Manager service records the creation of the engagement process and assigns a unique process  identifier. This  ID is used in all further communications between actors and manager services. The process is created when parties agree to cooperate to execute the engagement. For instance, COC Manager creates COC engagement process after receiving booking  confirmation message from COC Shopping Line.
 
-### Performing Tasks on Behalf of the Actors
+#### Performing Tasks on Behalf of the Actors
 
 The engagement manager and actor services perform automatic tasks on behalf of the participating actors. It replaces 'user' tasks, performed by human users.
 
 For instance , COC Manager performs  automatic lookup of  the applicable shipping rate on behalf of a Shipping Line and responds to CCC Shipper service by sending Quotation message.
 
-### Contract Data Objects
+####Contract Data Objects
 
 Execution of engagement process is governed by the terms and conditions of the contracts between participating actors. SAF Manager services maintain data objects containing parameters of the contracts and  type of messages exchanged during the execution.
 
@@ -294,27 +645,27 @@ The contract data objects are communicated between services when required. For i
 
 Upon request SAF services produce a document containing text of the Contract. For Example, COC Consignee  produce "Bill Of Lading" in pdf format.  
 
-### Engagement Process Ledger
+#### Engagement Process Ledger
 
 Manager service database maintains a record of the current state of the engagement process as well as a Ledger:  immutable records of all messages received and sent by the services during process execution.
 
-### Facade
+#### Facade Pattern
 
 Actor services perform as facade for traditional operating systems such as customs single window, shipping line platform, terminal operating system (TOS), etc. For example, EXPD Customs service performs as a facade for customs single window system. It receives SAF defined messages from EXPD Manager converts and sends it to Customs Single Window platform in a format  required by the Customs Authority. Similarly COC Export Terminal   and COC  Import Terminal Services perform as facades for Terminal Operating System.
 
-### Controlling Message Queue
+#### Controlling Message Queue
 
 If for any reason message cannot be delivered to the destination  service , the service must be able to store the message and resend it when the destination becomes available.
 
-### Handling Delays
+#### Handling Delays
 
-Manager services keep track of communications related to the engagement process and intervene if there are delays. For example: COC Manager sends a Booking Request Message to the COC Shipper. If the response from the COC Shipping Line has not arrived within 24 hrs, COC Manager sends an email notification to the Shipping Line contact. After two email notifications, if no response, Manager closes the COC process.
+Manager services keep track of communications related to the engagement process and intervene if there are delays. For example: COC Manager sends a Booking Request Message to the COC Shipper. If the response from the COC Shipping Line has not arrived within 24 hrs, COC Manager sends an email notification to the Shipping Line contact. After two email notifications, if no response, Manager closes the CC process.
 
-### Inter-Chain Communication
+#### Inter-Chain Communication
 
 Processes  exchange data amongst themselves. This is done by communication  between services representing  the same actor. For example, Shipper Application contains two SAF services: EXPD Shipper and COC Shipper (see Fig. 1).  Shipper enters Customs Export Declaration Number in COC Shipper. The service communicates  with  EXPD Shipper, receives complete description of the goods , gross weight, etc,  forms a message  and sends the message  to COC Manager to obtain quotation from Shipping Line.  COC Shipper uses the declaration data also at the later stage to make  container booking.
 
-### Payment Processing
+#### Payment Processing
 
 Upon receiving certain milestones in the Engagement process, Manager service automatically generates and sends invoice to the 'payer' actor service. It follows predefined control process if notification of payment has not received after the due time. If  Engagement services are  implemented  using blockchain Manager service facilitates cryptocurrency exchanges between actor service. 
 
@@ -423,14 +774,14 @@ The following table summarizes responsibilities of Engagement actor and manager 
 
 Application programming interface (API) is an agreement between the  service and its clients.  It defines requests the service will receive and expected responses.
 
- SAF defines one  API for each service. SAF services play both client and server role. For instance,  EXPD Customs uses EXPD Manager API to call EXPD Manager Services and visa versa  (See Fig.2 ).
+ SAF defines one  API for each service. SAF services play both client and server role. For instance,   CE Customs Service  uses CE Manager API to call CE Manager Services and visa versa  (See Fig.2 ).
 
 
 ![](https://github.com/saf-project/wiki/blob/master/images/wp_service_api.png)
 
 SAF  APIs use Protocol  (Google's open source data interchange format) version 3  (Proto 3) as their Interface Definition Language (IDL) to define the API interface and the structure of the payload messages. The APIs precisely define methods that clients can call , as well as parameter and return messages for the methods. 
 
-For example, Fig,3 contains fragment of  the Service Definition for the COC Manager written in Proto 3.
+For example, Fig,3 contains fragment of  the Service Definition for the CC Manager written in Proto 3.
 
 
 ![](https://github.com/saf-project/wiki/blob/master/images/wp_service_def.png)
@@ -442,7 +793,7 @@ For example, Fig,3 contains fragment of  the Service Definition for the COC Mana
 
 Proto 3  is used to describe complex multilayer and extendable data structures of messages. In the message definition, each field has a name, type, and unique numbered tag. The tag should not be changed during the use of the message, however, new fields can be added if required. 
 
-Fig.4 contains definitions for the following  messages used by COC services: RateRequest, RateResponse, Quote and INCOTERM. The RateResonse message definition specifies three fields, one for each piece of data included in this type of message.  
+Fig.4 contains definitions for the following  messages used by  services: RateRequest, RateResponse, Quote and INCOTERM. The RateResonse message definition specifies three fields, one for each piece of data included in this type of message.  
 
 Proto 3 supports scalar, composite and enumeration field types.  ProcessId  is a[ scalar type](https://developers.google.com/protocol-buffers/docs/proto3%23scalar), Quote is composite type while INCOTERM is enumeration.
 
@@ -467,24 +818,24 @@ Communication between client and server using gRPC is synchronous: client calls 
 
 SAF doesn't prescribe how engagement services are implemented. The SAF framework can accommodate services created by various technologies. Any 'on-cloud' or 'on- premises' application which supports SAF API is a legitimate SAF Service.  The following scenarios describe typical implementation of a SAF Service:
 
-### Scenario 1. Microservices
+### Scenario 1. CE
 
 Both actor and manager services can be implemented as a "microservice".  "Microservices" are an approach to distributed systems that promote the use of finely  grained services with their own life cycles, which collaborate together." [6] . Microservices with their own communication layer,  business logic and databases match very well the requirements of SAF.
 
 There are many models for the deployment of SAF microservices:  "on premise",  "public  cloud",  "private cloud", "software  as a service", etc
 
 Fig,1 presents a model, where all SAF services are  deployed  "on premise":
-*   Exporter runs services that form EXPD Chain:  EXPD Manager, EXPD Customs and EXPD Exporter in its own PC.  
-*   EXPD Shipper and COC Shipper services are deployed at the Shipper PC.
-*   COC Manager and COC Shipping Line are deployed at the Shipping Line Data Centre
+*   Exporter runs services that form CE Chain:  CE Manager, CE Customs and CE Exporter in its own PC.  
+*   CE Shipper and CC Shipper services are deployed at the Shipper PC.
+*   CC Manager and CC Shipping Line are deployed at the Shipping Line Data Centre
 
 ### Scenario 2. Blockchains
 
 Both actor and  manager services can be implemented as a Blockchain Decentralized Application (Dapp) , which consists of 'smart contracts" : special programs which run on top of a blockchain database [7,8,9] and "frontend": a  channel that connects blockchain with the outside world.
 
-If  services are implemented in the same blockchain,  their 'smart contracts"  will communicate directly by  calling each other.  For example, COC Manager smart contract will calls  methods  on COC Shipping Line smart contract  and visa versa (see Fig.5).  Semantics of the Messages exchanged between the smart contracts  shall adheres to SAF API.
+If  services are implemented in the same blockchain,  their 'smart contracts"  will communicate directly by  calling each other.  For example, CC Manager smart contract will calls  methods  on CC Shipping Line smart contract  and visa versa (see Fig.5).  Semantics of the Messages exchanged between the smart contracts  shall adheres to SAF API.
 
-Actor services  will perform as a "facade" for the Operating Systems using Dapp  "front end" as a communication channel. For example,  COC Export Terminal service will perform as "facade" for TOS. The service will use "front end' as a channel for communication with the TOS (see Fig.5).,
+Actor services  will perform as a "facade" for the Operating Systems using Dapp  "front end" as a communication channel. For example,  CC Export Terminal service will perform as "facade" for TOS. The service will use "front end' as a channel for communication with the TOS (see Fig.5).,
 
 
 ![](https://github.com/saf-project/wiki/blob/master/images/wp_impl.png)
