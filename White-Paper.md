@@ -149,7 +149,7 @@ SAF engagement concept derives from the concept of "smart contracts" used in 'bl
 
 Engagement is simply a set of promises  by actors in shipping  processes  to handle a particular asset: a shipping container, conventional (general cargo) consignment, export declaration, marine vessel.  Realization  of the promises leads to achieving  a certain target milestone event such as "export declaration is accepted", "container arrived"  (at  marine container terminal) , "vessel departed". In this content the term "engagement" will also be used to describe process of fulfilling the promises and achieving the target milestone.
 
-Actor is a person, company or government agency , which performs a particular "business role" in shipping processes e.g.:  "Shipper", "Shipping Line", "Consignee", "Export Marine Terminal Operator", "Import Marine Terminal Operator", "Empty Depot Operator", "Weighing Station Operator", "Customs", "Trucking Company", etc. The definition extends to companies performing  as an agent on behalf of  its clients: customs brokers, freight forwarders, etc
+Actor is a person, company or government agency , which performs a particular "business role" in shipping processes e.g.:  "Shipper", "Shipping Line", "Consignee", "Marine Terminal Operator",  "Empty Depot Operator", "Weighing Station Operator", "Customs", "Trucking Company", etc. The definition extends to companies performing  as an agent on behalf of  its clients: customs brokers, freight forwarders, etc
 
 SAF  presumes that all physical shipping tasks such as: container stuffing, road transportation, and vessel discharge as well as all non-physical tasks such as preparation of the contracts and documents, data input, data exchange, payment processing are performed to fulfill a certain promise (or commitment) pledged by an actor.
 
@@ -178,7 +178,7 @@ Main actors in the engagement are shipper, shipping line, trucking company, rail
 
 The actor promises are stated in the terms of conditions of the "contract of carriage" governed by Bill Of Lading (BOL).
 
-There exist a  number of types of BOLs: Port-To-Port Transport  (PTP),  Multimodal Transport (MMT), etc.  For "Port-To-Port" BOL Shipping Line(Carrier) undertakes carriage from the Port (Terminal) of Loading to the Port(Terminal) of Discharge. 
+There exist a  number of types of BOLs: Port-To-Port Transport  (PTP),  Multimodal Transport (MMT), etc.  For "Port-To-Port" BOL Shipping Line(Carrier) undertakes carriage from the Terminal of Loading to the Terminal of Discharge. 
 
 For this BOL type, standard shipper's promises are as follows:
 
@@ -188,7 +188,7 @@ For this BOL type, standard shipper's promises are as follows:
 *   Transport container to export marine terminal
 *   Send shipping instruction to shipping line
 
-However to achieve the engagement target milestone additional actors are required: Empty Depot Operator, Weighing Station Operator,Export Marine Terminal Operator and Import Marine Terminal Operator. The following table contains some of their promises:
+However to achieve the engagement target milestone additional actors are required: Empty Depot Operator, Weighing Station Operator and Marine Terminal Operator. The following table contains some of their promises:
 
 
 <table>
@@ -215,7 +215,7 @@ However to achieve the engagement target milestone additional actors are require
    </td>
   </tr>
   <tr>
-   <td rowspan="2" >Port(Terminal) of Loading
+   <td rowspan="2" >Terminal of Loading
    </td>
    <td>Accept Export Container
    </td>
@@ -230,7 +230,7 @@ However to achieve the engagement target milestone additional actors are require
   </tr>
   
   <tr>
-   <td rowspan="2" >Port(Terminal) of Unloading
+   <td rowspan="2" >Terminal of Unloading
    </td>
    <td>Discharge of containers from vessel to dock
    </td>
@@ -410,7 +410,7 @@ SAF identifies  catalog of  the  engagements required for  the sea-freight opera
   </tr>
 </table>
 
----------
+&nbsp;&nbsp;&nbsp;
 
 <table>
   <tr>
@@ -637,13 +637,13 @@ The engagement manager and actor services perform automatic tasks on behalf of t
 
 For instance , COC Manager performs  automatic lookup of  the applicable shipping rate on behalf of a Shipping Line and responds to CCC Shipper service by sending Quotation message.
 
-####Contract Data Objects
+#### Engagement Data Objects
 
-Execution of engagement process is governed by the terms and conditions of the contracts between participating actors. SAF Manager services maintain data objects containing parameters of the contracts and  type of messages exchanged during the execution.
+Execution of engagement process is governed by the terms and conditions of the contract (or contracts) between participating actors. SAF Manager services maintain data objects containing parameters of the contracts.
 
-The contract data objects are communicated between services when required. For instance, COC manager receives data object containing parameters of the COC contract from Shipping Line, stores it in the local database and sends it to the Shipper. 
+The engagement data objects are communicated between services when required. For instance, CC Manager receives data object containing parameters of the CC contract from Shipping Line, stores it in the local database and sends it to the Shipper Service for approval.
 
-Upon request SAF services produce a document containing text of the Contract. For Example, COC Consignee  produce "Bill Of Lading" in pdf format.  
+Upon request SAF services produce a document containing text of the Contract. For Example, CC Consignee  produce "Bill Of Lading" in pdf format.  
 
 #### Engagement Process Ledger
 
@@ -651,7 +651,7 @@ Manager service database maintains a record of the current state of the engageme
 
 #### Facade Pattern
 
-Actor services perform as facade for traditional operating systems such as customs single window, shipping line platform, terminal operating system (TOS), etc. For example, EXPD Customs service performs as a facade for customs single window system. It receives SAF defined messages from EXPD Manager converts and sends it to Customs Single Window platform in a format  required by the Customs Authority. Similarly COC Export Terminal   and COC  Import Terminal Services perform as facades for Terminal Operating System.
+Actor services perform as facade for traditional operating systems such as customs single window, shipping line platform, terminal operating system (TOS), etc. For example, EXPD Customs service performs as a facade for customs single window system. It receives SAF defined messages from EXPD Manager converts and sends it to Customs Single Window platform in a format  required by the Customs Authority. Similarly CC Terminal  service perform as facades for Terminal Operating System.
 
 #### Controlling Message Queue
 
@@ -659,11 +659,11 @@ If for any reason message cannot be delivered to the destination  service , the 
 
 #### Handling Delays
 
-Manager services keep track of communications related to the engagement process and intervene if there are delays. For example: COC Manager sends a Booking Request Message to the COC Shipper. If the response from the COC Shipping Line has not arrived within 24 hrs, COC Manager sends an email notification to the Shipping Line contact. After two email notifications, if no response, Manager closes the CC process.
+Manager services keep track of communications related to the engagement process and intervene if there are delays. For example: CC Manager sends a Booking Request Message to the CC Shipper. If the response from the CC Shipping Line has not arrived within 24 hrs, CC Manager sends an email notification to the Shipping Line contact. After two email notifications, if no response, Manager closes the CC process.
 
 #### Inter-Chain Communication
 
-Processes  exchange data amongst themselves. This is done by communication  between services representing  the same actor. For example, Shipper Application contains two SAF services: EXPD Shipper and COC Shipper (see Fig. 1).  Shipper enters Customs Export Declaration Number in COC Shipper. The service communicates  with  EXPD Shipper, receives complete description of the goods , gross weight, etc,  forms a message  and sends the message  to COC Manager to obtain quotation from Shipping Line.  COC Shipper uses the declaration data also at the later stage to make  container booking.
+Processes  exchange data amongst themselves. This is done by communication  between services representing  the same actor. For example, Shipper Application contains two SAF services: EXPD Shipper and CC Shipper (see Fig. 1).  Shipper enters Customs Export Declaration Number in CC Shipper. The service communicates  with  EXPD Shipper, receives complete description of the goods , gross weight, etc,  forms a message  and sends the message  to CC Manager to obtain quotation from Shipping Line.  CC Shipper uses the declaration data also at the later stage to make  container booking.
 
 #### Payment Processing
 
@@ -835,7 +835,7 @@ Both actor and  manager services can be implemented as a Blockchain Decentralize
 
 If  services are implemented in the same blockchain,  their 'smart contracts"  will communicate directly by  calling each other.  For example, CC Manager smart contract will calls  methods  on CC Shipping Line smart contract  and visa versa (see Fig.5).  Semantics of the Messages exchanged between the smart contracts  shall adheres to SAF API.
 
-Actor services  will perform as a "facade" for the Operating Systems using Dapp  "front end" as a communication channel. For example,  CC Export Terminal service will perform as "facade" for TOS. The service will use "front end' as a channel for communication with the TOS (see Fig.5).,
+Actor services  will perform as a "facade" for the Operating Systems using Dapp  "front end" as a communication channel. For example,  CC Terminal service will perform as "facade" for TOS. The service will use "front end' as a channel for communication with the TOS (see Fig.5).,
 
 
 ![](https://github.com/saf-project/wiki/blob/master/images/wp_impl.png)
