@@ -604,7 +604,7 @@ Service is autonomous application, which performs one well defined function and 
 
 Manager service - fully automated application (no user tasks) which tracks and controls execution of the engagement processes. For example,  CC Manager-an application controlling Container Carriage (CC)  engagement. 
 
-Actor service- semi-automated application (some user tasks). The application support human machine interface and automate execution of an engagement processes on behalf of an actor. For example, CC-SHP - an application particIpating in CC engagement on behalf of a shipper. Table 3 contains all actor services defined by SAF.
+Actor service- semi-automated application (some user tasks). The application support human machine interface and automate execution of an engagement processes on behalf of an actor. For example, CC-SHP - an application participating in CC engagement on behalf of a shipper. Table 3 contains all actor services defined by SAF.
 
 Engagement  chain is a temporary group of  services participating in an engagement process. It consists of one manager service and multiple actor services (one per actor).  Chain is established dynamically every time new engagement process is created. The chain  becomes depreciated whenever the engagement process terminates.
 
