@@ -818,7 +818,7 @@ Communication between client and server using gRPC is synchronous: client calls 
 
 SAF doesn't prescribe how engagement services are implemented. The SAF framework can accommodate services created by various technologies. Any 'on-cloud' or 'on- premises' application which supports SAF API is a legitimate SAF Service.  The following scenarios describe typical implementation of a SAF Service:
 
-### Scenario 1. CE
+### Scenario 1. Microservices
 
 Both actor and manager services can be implemented as a "microservice".  "Microservices" are an approach to distributed systems that promote the use of finely  grained services with their own life cycles, which collaborate together." [6] . Microservices with their own communication layer,  business logic and databases match very well the requirements of SAF.
 
