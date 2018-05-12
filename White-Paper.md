@@ -870,6 +870,5 @@ http://www.fon.hum.uva.nl/rob/Courses/InformationInSpeech/CDROM/Literature/LOTwi
 9. Hyperledger Fabric Blockchain: https://jira.hyperledger.org/browse/FAB-754
 
 
-
-
+dddd
 <img src="https://github.com/saf-project/wiki/raw/master/UML/cc1.svg" alt="">
