@@ -868,3 +868,8 @@ http://www.fon.hum.uva.nl/rob/Courses/InformationInSpeech/CDROM/Literature/LOTwi
 7. Ethereum Blockchain:  https://www.ethereum.org](https://www.ethereum.org
 8. gRpc in Dapp: https://medium.com/getamis/grpc-in-dapp-architecture-8c34125356c7
 9. Hyperledger Fabric Blockchain: https://jira.hyperledger.org/browse/FAB-754
+
+
+
+
+<img src="https://github.com/saf-project/wiki/raw/master/UML/cc1.svg" alt="">
