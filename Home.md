@@ -21,12 +21,7 @@ Please permit your contributions to be under the CC0 license,  which makes your 
 ## Getting started
 
 
-
-
-
 ## Downloads
 
 
 ## Don't get lost
-
-
