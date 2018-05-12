@@ -872,4 +872,4 @@ http://www.fon.hum.uva.nl/rob/Courses/InformationInSpeech/CDROM/Literature/LOTwi
 
 
 rwrr
-[](https://github.com/saf-project/wiki/blob/master/UML/cc1.png)
+![](https://github.com/saf-project/wiki/blob/master/UML/cc1.png)
