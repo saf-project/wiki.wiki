@@ -1,8 +1,8 @@
-# SAF  FAQ
+
 This document addresses frequently asked questions about SAF Framework:
 -----
 
-***1. What is the "boundaries" of SAF Framework***
+*** 1. What is the "boundaries" of SAF Framework ***
 The framework defines communication between partners in shipping business processes only.
 Processes of making "sales" contract  between Buyer and Seller and obtaining "Letter of Credit" are not included.
 -------------
