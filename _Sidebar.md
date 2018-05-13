@@ -4,4 +4,4 @@
 - [FAQ](https://github.com/saf-project/wiki/wiki/FAQ)
 
 **Publications**
-- [The Sea-freight Automation Framework (SAF). Summer 2018](https://github.com/saf-project/wiki/blob/master/images/PTI78.pdf)
+- [The Sea-freight Automation Framework (SAF). PTI](https://github.com/saf-project/wiki/blob/master/images/PTI78.pdf)
