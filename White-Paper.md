@@ -596,6 +596,10 @@ Vessel <br>Declaration</strong>
 **Table 3. SAF Engagement Catalog**
 
 
+![](https://github.com/saf-project/wiki/blob/master/images/catalog.png)
+
+**Table 3. SAF Engagement Catalog**
+
 ## 3.Engagement Chain Pattern
 
 ### Engagement  Chain
