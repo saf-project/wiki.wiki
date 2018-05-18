@@ -6,6 +6,3 @@
 **Publications**
 - [The Sea-freight Automation Framework (SAF). PTI](https://github.com/saf-project/wiki/blob/master/images/PTI78.pdf)
 - [aaa](wiki/UML/index.html)
-
-
-wiki/UML/index.html
