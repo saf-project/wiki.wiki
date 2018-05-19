@@ -10,6 +10,42 @@ Current Version: 2018-05-19
 
 ## Use Cases
 
+
+
+
+
+
+<table class="responsive">
+  <tbody>
+    <tr>
+      <th colspan=2>Inter</th>
+    </tr>
+    <tr>
+      <td>
+        <code>value</code>
+      </td>
+      <td>
+        <code>String</code><br>
+        the choice's value, which respondents see as a label when viewing the form
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <code>navigationType</code>
+      </td>
+      <td>
+        <code>
+          <a href="#">PageNavigationType</a>
+        </code>
+        <br>the choice's navigation type
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
 ## saf.ce.mgr
 
 ## saf.ce.exp
