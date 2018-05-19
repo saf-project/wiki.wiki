@@ -33,6 +33,163 @@ and Border Protection (CBP) at the port of export.
 
 **Method Invocations**
 
+<table>
+  <tr>
+   <td><strong>#</strong>
+   </td>
+   <td><strong>SAF Package</strong>
+   </td>
+   <td><strong>Interface</strong>
+   </td>
+   <td><strong>Method</strong>
+   </td>
+   <td><strong>Parameters</strong>
+   </td>
+   <td><strong>Output</strong>
+   </td>
+  </tr>
+  <tr>
+   <td>1
+   </td>
+   <td>saf.ce.us.v1a
+   </td>
+   <td>Manager
+   </td>
+   <td>CreateEEI
+   </td>
+   <td>CreateEEIRequest
+   </td>
+   <td>EEI
+   </td>
+  </tr>
+  <tr>
+   <td>2
+   </td>
+   <td>saf.ce.us.v1a
+   </td>
+   <td>Shipper
+   </td>
+   <td>GetTransport
+   </td>
+   <td>TransportRequest
+   </td>
+   <td>saf.Empty
+   </td>
+  </tr>
+  <tr>
+   <td>3
+   </td>
+   <td>saf.cc.v1a
+   </td>
+   <td>Manager
+   </td>
+   <td>GetCCObject
+   </td>
+   <td>CCObjectRequest
+   </td>
+   <td>saf.Empty
+   </td>
+  </tr>
+  <tr>
+   <td>4
+   </td>
+   <td>saf.cc.us.v1a
+   </td>
+   <td>Shipper
+   </td>
+   <td>ReturnCCObject
+   </td>
+   <td>CCObect
+   </td>
+   <td>saf.Empty
+   </td>
+  </tr>
+  <tr>
+   <td>5
+   </td>
+   <td>saf.cc.us.v1a
+   </td>
+   <td>Shipper
+   </td>
+   <td>ReturnTransport
+   </td>
+   <td>Transport
+   </td>
+   <td>saf.Empty
+   </td>
+  </tr>
+  <tr>
+   <td>6
+   </td>
+   <td>*
+   </td>
+   <td>
+   </td>
+   <td>ApplyEEI
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td>7
+   </td>
+   <td>*
+   </td>
+   <td>
+   </td>
+   <td>Return ITN
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td>8
+   </td>
+   <td>saf.ce.us.v1a
+   </td>
+   <td>Exporter
+   </td>
+   <td>UpdateEEI
+   </td>
+   <td>EEI
+   </td>
+   <td>saf.Empty
+   </td>
+  </tr>
+  <tr>
+   <td>9
+   </td>
+   <td>saf.ce.us.v1a
+   </td>
+   <td>Shipper
+   </td>
+   <td>UpdateEEI
+   </td>
+   <td>EEI
+   </td>
+   <td>saf.Empty
+   </td>
+  </tr>
+  <tr>
+   <td>10
+   </td>
+   <td>saf.cc.v1a
+   </td>
+   <td>Manager
+   </td>
+   <td>UpdateITN
+   </td>
+   <td>ITN
+   </td>
+   <td>saf.Empty
+   </td>
+  </tr>
+</table>
+
 
 
 
@@ -45,12 +202,6 @@ and Border Protection (CBP) at the port of export.
 ## Scope
 
 ## Use Cases
-
-
-
-
-![Use Case 1. USA ESA](dddgg)
-
 
 
 
