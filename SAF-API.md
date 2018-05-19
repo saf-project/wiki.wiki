@@ -11,18 +11,31 @@ Current Version: 2018-05-19
 ## Use Cases
 
 
-### Use Case: CE_1
+### Use Case: UC.CE.1 - Customs Export Declaration in USA
+
+**Sequence Diagram**
 
 ![](https://github.com/saf-project/wiki/blob/master/UML/ce_uc1.png)
 
-**Description**
+Legend
+EEI
 
+ITN
+
+**Method Invocations**
+
+
+
+* dfdgege
 
 ## saf.ce.mgr
 
 ## saf.ce.exp
 
 ## saf.ce.shp
+
+
+
 
 ## Resources
 * Google API Design Guide:  https://cloud.google.com/apis/design/
