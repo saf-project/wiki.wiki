@@ -1,6 +1,6 @@
 **Basics**
 - [Home](https://github.com/saf-project/wiki/wiki/)
-- [SAF API](https://github.com/saf-project/wiki/wiki/SAF-API)
+- [SAF API](https://github.com/saf-project/wiki/wiki/SAF API Guide)
 - [SAF Whitepaper](https://github.com/saf-project/wiki/wiki/White-Paper)
 - [FAQ](https://github.com/saf-project/wiki/wiki/FAQ)
 
