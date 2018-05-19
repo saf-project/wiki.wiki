@@ -8,8 +8,11 @@ Current Version: 2018-05-19
 
 ## Scope
 
-## Use Cases
+Start Event: Exporter filled Customs Export Declaration for a shipment
+End Event:   Exporter and Shipper received confirmation that the shipment has ben accepted by Customs
 
+
+## Use Cases
 
 ### Use Case: UC.CE.1 - Customs Export Declaration in USA
 
@@ -17,10 +20,15 @@ Current Version: 2018-05-19
 
 ![](https://github.com/saf-project/wiki/blob/master/UML/ce_uc1.png)
 
-Legend
-EEI
+**LegendSequence**
+* AES: Automated Export System (CBP US)
+* EEI: Electronic Export Information. Information  required by AES to accept shipment.
+* Transport. Data Object containing transportation details: Carrier Code, Vessel Name, Export Booking Number, etc
+* CC : Data Object containing details of the Contract Of Carriage Engagaement
+*ITN : Internal Transaction Number. Confirmation number that proves a shipment has been
+accepted by AES. This number is unique for every shipment and must be provided to the U.S. Customs
+and Border Protection (CBP) at the port of export.
 
-ITN
 
 **Method Invocations**
 
