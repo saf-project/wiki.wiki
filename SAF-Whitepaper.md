@@ -1,5 +1,5 @@
 
-# Sea-freight Automation Framework (SAF) Whitepaper
+Sea-freight Automation Framework (SAF) Whitepaper
 
 (Version 0.1 ,  May 15,2018)
 
