@@ -18,14 +18,14 @@ End Event:   Exporter and Shipper received confirmation that the shipment has be
 
 **Sequence Diagram**
 
-![](https://github.com/saf-project/wiki/blob/master/UML/ce_uc1.png)
+![](https://github.com/saf-project/wiki/blob/master/UML/ce-uc1.png)
 
 **Legend**
 * AES: Automated Export System (CBP US)
 * EEI: Electronic Export Information. Information  required by AES to accept shipment.
 Also, CE Engagement Data Object
 * Transport. Data Object containing transportation details: Carrier Code, Vessel Name, Export Booking Number, etc
-* CC : Data Object containing details of the Contract Of Carriage Engagaement
+* CcObject : Data Object containing details of the Contract Of Carriage Engagement
 * ITN : Internal Transaction Number. Confirmation number that proves a shipment has been
 accepted by AES. This number is unique for every shipment and must be provided to the U.S. Customs
 and Border Protection (CBP) at the port of export.
