@@ -1,3 +1,5 @@
+Current Version of the SAF  API Guide: 2018-05-19
+
 
 # Introduction
 
@@ -10,7 +12,7 @@
 ## saf.ce.shp
 
 ## Resources
-
+1. Google API Design Guide:  https://cloud.google.com/apis/design/
 
 
 # Customs Import Declaration Engagement (CI)
