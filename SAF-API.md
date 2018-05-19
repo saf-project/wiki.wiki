@@ -6,22 +6,29 @@ Current Version: 2018-05-19
 
 # 2. Customs Export Declaration Engagement (CE)
 
-## 2.1 saf.ce.mgr
+## Scope
 
-## 2.2 saf.ce.exp
+## Use Cases
 
-## 2.3 saf.ce.shp
+## saf.ce.mgr
 
-## 2.4 Resources
+## saf.ce.exp
+
+## saf.ce.shp
+
+## Resources
 Google API Design Guide:  https://cloud.google.com/apis/design/
 
 
 # 3. Customs Import Declaration Engagement (CI)
+## Scope
 
-## 3.1 saf.si.mgr
+## Use Cases
 
-## 3.2 saf.si.cus
+## saf.si.mgr
 
-## 3.3 saf.ci.con
+## saf.si.cus
 
-## 3.4 Resources
+## saf.ci.con
+
+## Resources
