@@ -1,23 +1,22 @@
-# SAF APIs
 
-## Introduction
+# Introduction
 
-## Customs Export Declaration Engagement (CE)
+# Customs Export Declaration Engagement (CE)
 
-### saf.ce.mgr
+## saf.ce.mgr
 
-### saf.ce.exp
+## saf.ce.exp
 
-### saf.ce.shp
+## saf.ce.shp
 
-### Resources
+## Resources
 
-## Customs Import Declaration Engagement (CI)
+# Customs Import Declaration Engagement (CI)
 
-### saf.si.mgr
+## saf.si.mgr
 
-### saf.si.cus
+## saf.si.cus
 
-### saf.ci.con
+## saf.ci.con
 
-### Resources
+## Resources
