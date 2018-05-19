@@ -17,8 +17,8 @@ Current Version: 2018-05-19
 ## saf.ce.shp
 
 ## Resources
-Google API Design Guide:  https://cloud.google.com/apis/design/
-AESDirect User Guide (US CBP) https://www.census.gov/foreign-trade/aes/aesdirect/AESDirect-User-Guide.pdf
+* Google API Design Guide:  https://cloud.google.com/apis/design/
+* AESDirect User Guide (US CBP) https://www.census.gov/foreign-trade/aes/aesdirect/AESDirect-User-Guide.pdf
 
 
 # 3. Customs Import Declaration Engagement (CI)
