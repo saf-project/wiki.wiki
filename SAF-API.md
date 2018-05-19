@@ -20,10 +20,10 @@ End Event:   Exporter and Shipper received confirmation that the shipment has be
 
 ![](https://github.com/saf-project/wiki/blob/master/UML/ce_uc1.png)
 
-**LegendSequence**
+**Legend**
 * AES: Automated Export System (CBP US)
 * EEI: Electronic Export Information. Information  required by AES to accept shipment.
-Also, 
+Also, CE Engagement Data Object
 * Transport. Data Object containing transportation details: Carrier Code, Vessel Name, Export Booking Number, etc
 * CC : Data Object containing details of the Contract Of Carriage Engagaement
 * ITN : Internal Transaction Number. Confirmation number that proves a shipment has been
@@ -32,16 +32,6 @@ and Border Protection (CBP) at the port of export.
 
 
 **Method Invocations**
-
-
-
-* dfdgege
-
-## saf.ce.mgr
-
-## saf.ce.exp
-
-## saf.ce.shp
 
 
 
