@@ -9,6 +9,7 @@ Current Version: 2018-05-19
 ## Scope
 
 Start Event: Exporter filled Customs Export Declaration for a shipment
+
 End Event:   Exporter and Shipper received confirmation that the shipment has ben accepted by Customs
 
 
@@ -191,7 +192,7 @@ and Border Protection (CBP) at the port of export.
 </table>
 
 > *  AES doesn't  support SAF interface yet 👎, therefore service exposing Manager (CE) interface
-communicates with AES using CBP Proprietary or ANSI X.12 performing as a 'facade' foE AES.
+communicates with AES using CBP Proprietary or ANSI X.12 performing as a 'facade' for AES.
 
 
 ## Resources
