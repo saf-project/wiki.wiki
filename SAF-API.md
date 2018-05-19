@@ -1,5 +1,5 @@
 SAF-API Guide
-Current Version of the SAF  API Guide: 2018-05-19
+Current Version: 2018-05-19
 
 
 # Introduction
