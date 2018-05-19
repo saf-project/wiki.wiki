@@ -11,39 +11,11 @@ Current Version: 2018-05-19
 ## Use Cases
 
 
+### Use Case: CE_1
 
+![](https://github.com/saf-project/wiki/blob/master/UML/ce_uc1.png)
 
-
-
-<table class="responsive">
-  <tbody>
-    <tr>
-      <th colspan=2>Inter</th>
-    </tr>
-    <tr>
-      <td>
-        <code>value</code>
-      </td>
-      <td>
-        <code>String</code><br>
-        the choice's value, which respondents see as a label when viewing the form
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <code>navigationType</code>
-      </td>
-      <td>
-        <code>
-          <a href="#">PageNavigationType</a>
-        </code>
-        <br>the choice's navigation type
-      </td>
-    </tr>
-  </tbody>
-</table>
-
-
+**Description**
 
 
 ## saf.ce.mgr
@@ -61,6 +33,13 @@ Current Version: 2018-05-19
 ## Scope
 
 ## Use Cases
+
+
+
+
+![Use Case 1. USA ESA](dddgg)
+
+
 
 ## saf.si.mgr
 
