@@ -190,7 +190,8 @@ and Border Protection (CBP) at the port of export.
   </tr>
 </table>
 
-
+> *  AES doesn't  support SAF interface yet 👎, therefore service exposing Manager (CE) interface
+communicates with AES using CBP Proprietary or ANSI X.12 performing as a 'facade' foE AES.
 
 
 ## Resources
