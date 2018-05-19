@@ -2,26 +2,26 @@ SAF-API Guide
 Current Version: 2018-05-19
 
 
-# Introduction
+# 1. Introduction
 
-# Customs Export Declaration Engagement (CE)
+# 2. Customs Export Declaration Engagement (CE)
 
-## saf.ce.mgr
+## 2.1 saf.ce.mgr
 
-## saf.ce.exp
+## 2.2 saf.ce.exp
 
-## saf.ce.shp
+## 2.3 saf.ce.shp
 
-## Resources
-1. Google API Design Guide:  https://cloud.google.com/apis/design/
+## 2.4 Resources
+Google API Design Guide:  https://cloud.google.com/apis/design/
 
 
-# Customs Import Declaration Engagement (CI)
+# 3. Customs Import Declaration Engagement (CI)
 
-## saf.si.mgr
+## 3.1 saf.si.mgr
 
-## saf.si.cus
+## 3.2 saf.si.cus
 
-## saf.ci.con
+## 3.3 saf.ci.con
 
-## Resources
+## 3.4 Resources
