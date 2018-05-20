@@ -32,161 +32,306 @@ accepted by AES. This number is unique for every shipment and must be provided t
 and Border Protection (CBP) at the port of export.
 
 
-**Method Invocations**
+**Methods**
+
 
 <table>
   <tr>
-   <td><strong>#</strong>
+   <td><strong>Step #</strong>
    </td>
-   <td><strong>SAF Package</strong>
-   </td>
-   <td><strong>Interface</strong>
-   </td>
-   <td><strong>Method</strong>
-   </td>
-   <td><strong>Parameters</strong>
-   </td>
-   <td><strong>Output</strong>
-   </td>
-  </tr>
-  <tr>
-   <td>1
-   </td>
-   <td>saf.ce.us.v1a
-   </td>
-   <td>Manager
-   </td>
-   <td>CreateEEI
-   </td>
-   <td>CreateEEIRequest
-   </td>
-   <td>EEI
-   </td>
-  </tr>
-  <tr>
    <td>2
    </td>
-   <td>saf.ce.us.v1a
+   <td>3
    </td>
-   <td>Shipper
+   <td>4
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Method Name</strong>
+   </td>
+   <td>CreateEngagaement
    </td>
    <td>GetTransport
    </td>
-   <td>TransportRequest
+   <td>GetTransport
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Client Application</strong>
+   </td>
+   <td>ExporterApp
+   </td>
+   <td>ManagerCEApp
+   </td>
+   <td>ShipperApp
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Server Application</strong>
+   </td>
+   <td>ManagerCEApp
+   </td>
+   <td>ShipperApp
+   </td>
+   <td>ManagerCCApp
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Parameter</strong>
+   </td>
+   <td>EEI
+   </td>
+   <td>Shipment
+   </td>
+   <td>Shipment
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Return</strong>
+   </td>
+   <td>saf.Empty
+   </td>
+   <td>saf.Empty
    </td>
    <td>saf.Empty
    </td>
   </tr>
   <tr>
-   <td>3
+   <td><strong>Service Package</strong>
+   </td>
+   <td>saf.ce.us.v1a
+   </td>
+   <td>saf.ce.us.v1a
    </td>
    <td>saf.cc.v1a
    </td>
-   <td>Manager
+  </tr>
+  <tr>
+   <td><strong>Service Name</strong>
    </td>
-   <td>GetCCObject
+   <td>ManagerCE
    </td>
-   <td>CCObjectRequest
+   <td>ShipperCE
    </td>
-   <td>saf.Empty
+   <td>ManagerCC
    </td>
   </tr>
   <tr>
-   <td>4
+   <td><strong>Engagement</strong>
    </td>
-   <td>saf.cc.us.v1a
+   <td>CE
    </td>
-   <td>Shipper
+   <td>CE
    </td>
-   <td>ReturnCCObject
-   </td>
-   <td>CCObect
-   </td>
-   <td>saf.Empty
+   <td>CC
    </td>
   </tr>
+</table>
+
+
+
+<table>
   <tr>
+   <td><strong>Step #</strong>
+   </td>
    <td>5
    </td>
-   <td>saf.cc.us.v1a
+   <td>6
    </td>
-   <td>Shipper
+   <td>7
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Method Name</strong>
    </td>
    <td>ReturnTransport
    </td>
-   <td>Transport
-   </td>
-   <td>saf.Empty
-   </td>
-  </tr>
-  <tr>
-   <td>6
-   </td>
-   <td>*
-   </td>
-   <td>
+   <td>ReturnTransport
    </td>
    <td>ApplyEEI
    </td>
-   <td>
+  </tr>
+  <tr>
+   <td><strong>Client Application</strong>
    </td>
-   <td>
+   <td>ManagerCCApp
+   </td>
+   <td>ShipperApp
+   </td>
+   <td>ManagerCEApp
    </td>
   </tr>
   <tr>
-   <td>7
+   <td><strong>Server Application</strong>
    </td>
-   <td>*
+   <td>ShipperApp
    </td>
-   <td>
+   <td>ManagerCEApp
    </td>
-   <td>Return ITN
-   </td>
-   <td>
-   </td>
-   <td>
+   <td>AES
    </td>
   </tr>
   <tr>
-   <td>8
+   <td><strong>Parameter</strong>
    </td>
-   <td>saf.ce.us.v1a
+   <td>Transport
    </td>
-   <td>Exporter
+   <td>Transport
    </td>
-   <td>UpdateEEI
+   <td>N/A
    </td>
-   <td>EEI
+  </tr>
+  <tr>
+   <td><strong>Return</strong>
    </td>
    <td>saf.Empty
    </td>
-  </tr>
-  <tr>
-   <td>9
-   </td>
-   <td>saf.ce.us.v1a
-   </td>
-   <td>Shipper
-   </td>
-   <td>UpdateEEI
-   </td>
-   <td>EEI
-   </td>
    <td>saf.Empty
    </td>
+   <td>N/A
+   </td>
   </tr>
   <tr>
-   <td>10
+   <td><strong>Service Package </strong>
    </td>
    <td>saf.cc.v1a
    </td>
-   <td>Manager
+   <td>saf.ce.us.v1a
+   </td>
+   <td>N/A (*)
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Service</strong>
+   </td>
+   <td>ShipperCC
+   </td>
+   <td>ManagerCE
+   </td>
+   <td>N/A
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Engagement</strong>
+   </td>
+   <td>CC
+   </td>
+   <td>CE
+   </td>
+   <td>CE
+   </td>
+  </tr>
+</table>
+
+
+
+<table>
+  <tr>
+   <td><strong>Step #</strong>
+   </td>
+   <td>8
+   </td>
+   <td>9
+   </td>
+   <td>10
+   </td>
+   <td>11
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Method Name</strong>
+   </td>
+   <td>ReturnITN
+   </td>
+   <td>UpdateEEI
+   </td>
+   <td>UpdateEEI
    </td>
    <td>UpdateITN
    </td>
+  </tr>
+  <tr>
+   <td><strong>Client Application</strong>
+   </td>
+   <td>AES
+   </td>
+   <td>ManagerCEApp
+   </td>
+   <td>ManagerCEApp
+   </td>
+   <td>ShipperApp
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Server Application</strong>
+   </td>
+   <td>ManagerCEApp
+   </td>
+   <td>ExporterApp
+   </td>
+   <td>ShipperApp
+   </td>
+   <td>ManagerCCApp
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Parameter</strong>
+   </td>
+   <td>N/A
+   </td>
+   <td>EEI
+   </td>
+   <td>EEI
+   </td>
    <td>ITN
    </td>
+  </tr>
+  <tr>
+   <td><strong>Return</strong>
+   </td>
+   <td>N.A
+   </td>
    <td>saf.Empty
+   </td>
+   <td>saf.Empty
+   </td>
+   <td>saf.Empty
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Service Package</strong>
+   </td>
+   <td>N/A
+   </td>
+   <td>saf.ce.us.v1a
+   </td>
+   <td>saf.ce.us.v1a
+   </td>
+   <td>saf.cc.v1a
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Service Name</strong>
+   </td>
+   <td>N/A
+   </td>
+   <td>ExporterCA
+   </td>
+   <td>ShipperCA
+   </td>
+   <td>ManagerCC
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Engagement</strong>
+   </td>
+   <td>CE
+   </td>
+   <td>CE
+   </td>
+   <td>CE
+   </td>
+   <td>CC
    </td>
   </tr>
 </table>
