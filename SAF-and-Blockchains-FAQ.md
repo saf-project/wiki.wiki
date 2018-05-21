@@ -14,6 +14,8 @@ A2: Correct for Microservices, but not 100% correct for blockchains.
 
 
 Q3: Now consider a blockchain. Can  blockchain  decentralized application DApp be a SAF Application?  
+
+
 A3:Yes, DApp can perform as SAF application and DApp front end can communicate with other SAF applications using gRPC. In this case it  can breach barrier between two blockchains using SAF nicely  - no problem. 
 
 ***
