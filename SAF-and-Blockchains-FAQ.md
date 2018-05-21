@@ -13,6 +13,8 @@ Q2: But SAF doesn't stop here. It suggests one unified standard communication pr
 A2: Correct for Microservices, but not 100% correct for blockchains.
 
 
+***
+
 Q3: Now consider a blockchain. Can  blockchain  decentralized application DApp be a SAF Application?  
 
 
