@@ -19,7 +19,7 @@ End Event:   Exporter and Shipper received confirmation that the shipment has be
 
 **Sequence Diagram**
 
-![](https://github.com/saf-project/wiki/blob/master/UML/ce-uc1.png)
+![](https://github.com/saf-project/wiki/blob/master/UML/ce_uc1.png)
 
 **Legend**
 * AES: Automated Export System (CBP US)
