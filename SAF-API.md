@@ -7,6 +7,9 @@ Current Version: 2018-05-19
 
 ![](https://github.com/saf-project/wiki/blob/master/images/interfaces_1.png)
 
+
+
+![](https://github.com/saf-project/wiki/blob/master/images/interfaces_2.png)
 # 2. Customs Export Declaration Engagement (CE)
 
 ## Scope
