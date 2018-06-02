@@ -134,7 +134,7 @@ TBD
 
 
 
-![alt_text](images/SAF-API1.png "image_tooltip")
+![](https://github.com/saf-project/wiki/blob/master/UML/ce_uc1.png)
 
 
 <span style="text-decoration:underline;">Primary Path</span>
