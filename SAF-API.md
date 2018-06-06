@@ -15,6 +15,12 @@ The Document contains SAF API developer guide  and documentation for the main SA
 SAF API is written using Proto 3. Proto 3 is the latest version of the Protocol Buffers.  It  is a simple language-neutral and platform-neutral Interface Definition Language (IDL) for defining data structure schemas and programming interfaces. It supports both binary and text wire formats, and works with many different wire protocols on different platforms. Code written using Proto 3 is kept in file with the .proto extension.
 
 
+
+The following UML Entity-Relationship Diagram (Fig.1)  presents relationships between SAF entities described in the guides. UML notations used in the diagram are described [here](https://www.visual-paradigm.com/guide/uml-unified-modeling-language/uml-aggregation-vs-composition/).
+
+![](https://github.com/saf-project/wiki/blob/master/UML/saf_er.png)
+Fig.1. Entity-Relationship (ER) Diagram.
+
 ## 2.1 Actor and Manager Services
 
 SAF defines two types of services: Actor and Manager services.
@@ -25,13 +31,9 @@ An Actor suppose to use one Actor Service for all engagements. For example, Ship
 
 ***Manager Service*** - fully automated application (no user tasks) which tracks and controls execution of the engagement processes. One manager service controls   engagements of a certain type. For instance, one ManagerCESvc controls engagements of type CE, ManagerCCSvc controls engagements of type CC, etc. It also allowed for one manager application to control multiple types of engagements,
 
-The following UML Entity-Relationship Diagram (Fig.1)  presents relationships between SAF entities described in the guides. UML notations used in the diagram are described [here](https://www.visual-paradigm.com/guide/uml-unified-modeling-language/uml-aggregation-vs-composition/).
+![](https://github.com/saf-project/wiki/blob/master/UML/DNA.PNG)
+Fig.1. Manager and Actor Services.
 
-
-
-![](https://github.com/saf-project/wiki/blob/master/UML/saf_er.png)
-
-Fig.1. Entity-Relationship (ER) Diagram.
 
 ## 2.2 Packages 
 
