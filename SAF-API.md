@@ -32,7 +32,7 @@ An Actor suppose to use one Actor Service for all engagements. For example, Ship
 Figure 1. contains list of engagements and services registered in SAF. The table also features relationship between engagement and services: a dot is an indication the the service participates in the engagement by exposing an interface, whch is utilized by other services in the engagement.
 
 ![](https://github.com/saf-project/wiki/blob/master/UML/DNA.PNG)
-Fig.1. Manager and Actor Services.
+Fig.2. SAF Services.
 
 
 ## 2.2 Service Interfaces  and Methods
