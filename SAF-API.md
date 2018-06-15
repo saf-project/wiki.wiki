@@ -191,41 +191,35 @@ TBD
    <td>ShipperSvc sends Transportation Object to ManagerSvc
    </td>
   </tr>
-  <tr>
+<tr>
    <td>7
    </td>
-   <td>ManagerSvc transfers EEI object to AES
-Note: AES doesn't support SAF interface yet 👎, therefore ManagerSvc communicates with AES using CBP Proprietary or ANSI X.12 performing as a 'facade' for AES.
+   <td>ManagerCEApp  sends  EEI object to CustomsApp.
+   Note: AES doesn't support SAF interface yet 👎, therefore CustomsApp communicates with AES using CBP Proprietary or ANSI X.12 performing as a 'facade' for AES.
    </td>
   </tr>
   <tr>
    <td>8
    </td>
-   <td>AES evaluates the EEI, accepts it and sends ITN number to ManagerSvc.
+   <td>CustomsApp sends confirmation of the Export Declaration
    </td>
   </tr>
   <tr>
    <td>9
    </td>
-   <td>ManagerSvc sends EEI object to ExporterSvc.
+   <td>ManagerCEApp sends EEI object to ExporterApp.
    </td>
   </tr>
   <tr>
    <td>10
    </td>
-   <td>ManagerSvc sends EEI Object to ShipperSvc
+   <td>ManagerCEApp sends EEI Object to ShipperApp.
    </td>
   </tr>
   <tr>
    <td>11
    </td>
-   <td>ManagerSvc sends EEI Object to ShipperSvc.
-   </td>
-  </tr>
-  <tr>
-   <td>12
-   </td>
-   <td>ShipperSvc sends ITN to ManagerSvc
+   <td>ShipperApp sends ITN to ManagerCEApp
    </td>
   </tr>
 </table>
@@ -273,9 +267,9 @@ Note: AES doesn't support SAF interface yet 👎, therefore ManagerSvc communica
    </td>
    <td><strong><span style="text-decoration:underline;">Method</span></strong>
    </td>
-   <td><strong><span style="text-decoration:underline;">Client Svc</span></strong>
+   <td><strong><span style="text-decoration:underline;">Client  App</span></strong>
    </td>
-   <td><strong><span style="text-decoration:underline;">Server Svc</span></strong>
+   <td><strong><span style="text-decoration:underline;">Server App</span></strong>
    </td>
   </tr>
   <tr>
@@ -283,9 +277,9 @@ Note: AES doesn't support SAF interface yet 👎, therefore ManagerSvc communica
    </td>
    <td>CreateEngagemnt
    </td>
-   <td>ExporterSvc
+   <td>ExporterApp
    </td>
-   <td>ManagerCESvc
+   <td>ManagerCEApp
    </td>
   </tr>
   <tr>
@@ -293,19 +287,19 @@ Note: AES doesn't support SAF interface yet 👎, therefore ManagerSvc communica
    </td>
    <td>ReturnTransport
    </td>
-   <td>ShipperSvc
+   <td>ShipperApp
    </td>
-   <td>ManagerCESvc
+   <td>ManagerCEApp
    </td>
   </tr>
   <tr>
    <td>ManagerCE
    </td>
-   <td>ReturnITN (*)
+   <td>Confirm
    </td>
-   <td>AES
+   <td>CustomsApp
    </td>
-   <td>ManagerCESvc
+   <td>ManagerCEApp
    </td>
   </tr>
   <tr>
@@ -313,19 +307,19 @@ Note: AES doesn't support SAF interface yet 👎, therefore ManagerSvc communica
    </td>
    <td>UpdateEEI
    </td>
-   <td>ManagerSvc
+   <td>ManagerCEApp
    </td>
-   <td>ExporterSvc
+   <td>ExporterApp
    </td>
   </tr>
   <tr>
-   <td>AES
+   <td>CustomsCE
    </td>
-   <td>ApplyEEI (*)
+   <td>ApplyEEI
    </td>
-   <td>ManagerSvc
+   <td>ManagerCEApp
    </td>
-   <td>AES
+   <td>CustomsApp
    </td>
   </tr>
   <tr>
@@ -333,9 +327,9 @@ Note: AES doesn't support SAF interface yet 👎, therefore ManagerSvc communica
    </td>
    <td>GetTransport
    </td>
-   <td>ManagerSvc
+   <td>ManagerCEApp
    </td>
-   <td>ShipperSvc
+   <td>ShipperApp
    </td>
   </tr>
   <tr>
@@ -343,9 +337,9 @@ Note: AES doesn't support SAF interface yet 👎, therefore ManagerSvc communica
    </td>
    <td>UpdateEEI
    </td>
-   <td>ManagerCESvc
+   <td>ManagerCEApp
    </td>
-   <td>ShipperSvc
+   <td>ShipperApp
    </td>
   </tr>
   <tr>
@@ -353,9 +347,9 @@ Note: AES doesn't support SAF interface yet 👎, therefore ManagerSvc communica
    </td>
    <td>ReturnTransport
    </td>
-   <td>ManagerCCSvc
+   <td>ManagerCCApp
    </td>
-   <td>ShipperSvc
+   <td>ShipperApp
    </td>
   </tr>
   <tr>
@@ -363,9 +357,9 @@ Note: AES doesn't support SAF interface yet 👎, therefore ManagerSvc communica
    </td>
    <td>GetTransport
    </td>
-   <td>ShipperSvc
+   <td>ShipperApp
    </td>
-   <td>ManagerCCSvc
+   <td>ManagerCCApp
    </td>
   </tr>
   <tr>
@@ -373,15 +367,12 @@ Note: AES doesn't support SAF interface yet 👎, therefore ManagerSvc communica
    </td>
    <td>UpdateITN
    </td>
-   <td>ShipperSvc
+   <td>ShipperApp
    </td>
-   <td>ManagerCCSvc
+   <td>ManagerCCApp
    </td>
   </tr>
 </table>
-
-
-(*) Not SAF Method  
 
 <span style="text-decoration:underline;">Resources</span>
 
