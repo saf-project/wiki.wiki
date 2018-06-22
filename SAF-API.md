@@ -87,8 +87,12 @@ TBD
 
 # 3. Customs Export Declaration Engagement (CE)
 
-## 3.1 Package saf.ce.usa.v1a
+## 3.1 Engagement Architecture
 
+![](https://github.com/saf-project/wiki/blob/master/UML/CE_ARC.png)
+
+
+## 3.2 Package saf.ce.usa.v1a
 
 <span style="text-decoration:underline;">Package Details</span>
 
@@ -381,7 +385,7 @@ TBD
 *   Google API Design Guide: [https://cloud.google.com/apis/design/](https://cloud.google.com/apis/design/)
 *   AESDirect User Guide (US CBP) [https://www.census.gov/foreign-trade/aes/aesdirect/AESDirect-User-Guide.pdf](https://www.census.gov/foreign-trade/aes/aesdirect/AESDirect-User-Guide.pdf)
 
-## 3.2  Package saf.ce.eu.v1a
+## 3.3  Package saf.ce.eu.v1a
 
 
 TBD
