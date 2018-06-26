@@ -2,7 +2,7 @@
 
 # SAF API
 
-Current Version: June 4, 2018
+Current Version: June 26, 2018
 
 
 # 1. Introduction
@@ -91,12 +91,28 @@ TBD
 
 ![](https://github.com/saf-project/wiki/blob/master/UML/CE_ARC.png)
 
+## 3.2 Use Case: USA Customs Export Declaration (CE_USA)
 
-## 3.2 Package saf.ce.usa.v1a
+### Description
+
+*Start Event*
+Exporter fills Export Declaration
+*End Event*
+Exporter obtains customs clearance
+*Mode Of Transportation*
+Sea-freight, Containerized, Full Container Load (FCL)
+*Regulations*
+TBD
+*Documents*
+TBD
+*Actors & Responsibilities*
+TBD
+*Data Object*
+TBD
+
+### Package:  saf.ce.usa.v1a
 
 <span style="text-decoration:underline;">Package Details</span>
-
-
 <table>
   <tr>
    <td>Description
@@ -144,14 +160,9 @@ TBD
 
 <span style="text-decoration:underline;">Sequence Diagram</span>
 
-
-
 ![](https://github.com/saf-project/wiki/blob/master/UML/ce_uc1.png)
 
-
 <span style="text-decoration:underline;">Primary Path</span>
-
-
 <table>
   <tr>
    <td><strong>Step #</strong>
@@ -227,11 +238,7 @@ TBD
    </td>
   </tr>
 </table>
-
-
 <span style="text-decoration:underline;">Glossary</span>
-
-
 <table>
   <tr>
    <td><strong>Term</strong>
@@ -258,10 +265,6 @@ TBD
    </td>
   </tr>
 </table>
-
-
-
-
 <span style="text-decoration:underline;">Interfaces</span>
 
 
@@ -380,17 +383,229 @@ TBD
 
 <span style="text-decoration:underline;">Resources</span>
 
-
-
 *   Google API Design Guide: [https://cloud.google.com/apis/design/](https://cloud.google.com/apis/design/)
 *   AESDirect User Guide (US CBP) [https://www.census.gov/foreign-trade/aes/aesdirect/AESDirect-User-Guide.pdf](https://www.census.gov/foreign-trade/aes/aesdirect/AESDirect-User-Guide.pdf)
 
-## 3.3  Package saf.ce.eu.v1a
+## 3.3 Use Case: Customs Export Declaration in European Union (CE_EU)
+
+### Description
+
+*Start Event*
+Exporter fills Export Declaration
+*End Event*
+Exporter obtains customs clearance
+*Mode Of Transportation*
+Sea-freight, Containerized, Full Container Load (FCL)
+*Regulations*
+TBD
+*Documents*
+TBD
+*Actors & Responsibilities*
+TBD
+*Data Object*
+TBD
+
+
+
+### Package:  saf.ce.eu.v1a
+
 
 
 TBD
 
 # 4. Customs Import Declaration Engagement (CI)
+
+TBD
+
+# 5. Container Carriage Engagement (CC)
+
+## 5.1 Engagement Architecture
+
+
+
+## 5.2 Use Case: Port-To-Port Transport (CC_PTP)
+---
+**Description**
+
+Contract Of Carriage Engagement for Full Container Load (FCL) Ocean Transport
+
+**Start Event**
+
+Shipper requests quotation for carriage
+
+**End Event**
+
+Shipping Line delivers container to consignee at the port of discharge
+
+**Mode Of Transportation**
+
+Sea-freight, Containerized, Full Container Load (FCL)
+
+**Regulations**
+
+UCP 600:Article 20
+
+**Typical Terms Of Carriage**
+
+Where the Carriage is Ocean Transport, the Shipping Line(Carrier) undertakes to perform and/or in his own name to procure performance of the Carriage from the Port of Loading to the Port of Discharge. If the Carrier is requested by the Merchant to procure Carriage by an inland carrier and the inland carrier in his discretion agrees to do so, such Carriage shall be procured by the Carrier as agent only to the Merchant.
+
+**Documents**
+
+Ocean Transport Bill Of Lading
+
+**Actors & Responsibilities As Per Bill Of Lading**
+
+<table>
+  <tr>
+   <td>Actor
+   </td>
+   <td>Responsibility
+   </td>
+  </tr>
+  <tr>
+  <td>Shipping Line
+   </td>
+   <td>Indicate terms and conditions of carriage or make reference to another source containing the terms and conditions of carriage
+   </td>
+  </tr>
+  <tr>
+   <td>Shipping Line
+   </td>
+   <td>Sign BOL and indicate that the goods have been shipped on board a named vessel at the port of loading
+   </td>
+  </tr>
+  <tr>
+   <td>Master
+   </td>
+   <td>Sign BOL
+   </td>
+  </tr>
+</table>
+**Actors & Responsibilities (Others)**
+<table>
+  <tr>
+   <td>Actor
+   </td>
+   <td>Responsibility
+   </td>
+  </tr>
+  <tr>
+   <td>Shipping Line
+   </td>
+   <td>Carriage of Container
+   </td>
+  </tr>
+  <tr>
+   <td>Shipping Line
+   </td>
+   <td>Release Empty Container
+   </td>
+  </tr>
+  <tr>
+   <td>Shipper
+   </td>
+   <td>Pay Freight
+   </td>
+  </tr>
+  <tr>
+   <td>Shipper
+   </td>
+   <td>Provide Container VGM
+   </td>
+  </tr>
+  <tr>
+   <td>Shipper
+   </td>
+   <td>Forward Container to Port (Terminal) Of Loading
+   </td>
+  </tr>
+  <tr>
+   <td>Consignee
+   </td>
+   <td>Pickup from Port (Terminal) of Discharge
+   </td>
+  </tr>
+  <tr>
+   <td>Consignee
+   </td>
+   <td>Return empty container to the designated Depot
+   </td>
+  </tr>
+</table>
+
+
+**Typical Terms Of Carriage**
+
+Where the Carriage is Ocean Transport, the Shipping Line(Carrier) undertakes to perform and/or in his own name to procure performance of the Carriage from the Port of Loading to the Port of Discharge.
+
+**Data Object**
+
+TBD
+## 5.3 Use Case:  Multimodal Transport (CC_MMT)
+---
+**Description**
+
+Contract Of Carriage Engagement for Full Container Load (FCL) Multimodal Transport
+
+**Start Event**
+
+Shipper requests quotation for carriage
+
+**End Event**
+
+Shipping Line delivers container to consignee at the Port of Discharge or Place Of Delivery
+
+**Mode Of Transportation**
+
+Sea-freight, Containerized, Full Container Load (FCL)
+
+**Regulations**
+
+UCP 600:Article 21
+
+**Typical Terms Of Carriage**
+
+Where the Shipping Line(Carrier) is Multimodal Transport, the Carrier undertakes to perform and/or in his own name to procure performance of the Carriage from the Place of Receipt or the Port of Loading, whichever is applicable, to the Port of Discharge or the Place of Delivery, whichever is applicable.
+
+**Documents**
+
+Multimodal Transport Bill Of Lading
+
+**Data Object**
+
+TBD
+
+## 5.4 Use Case:  Non-Negotiable Sea Waybill Transport (CC_NSW)
+---
+**Description**
+
+Contract Of Carriage Engagement for Full Container Load (FCL) Non-Negotiable Sea Waybill Transport
+
+**Start Event**
+
+Shipper requests quotation for carriage
+
+**End Event**
+
+Shipping Line delivers container to consignee at the Port of Discharge or Place Of Delivery
+
+**Mode Of Transportation**
+
+Sea-freight, Containerized, Full Container Load (FCL)
+
+**Regulations**
+
+UCP 600:Article 19
+
+**Typical Terms Of Carriage**
+
+TBD
+
+**Documents**
+
+Non-Negotiable Sea Waybill
+
+**Data Object**
 
 TBD
 
