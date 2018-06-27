@@ -19,7 +19,7 @@ The following UML Entity-Relationship Diagram (Fig.1)  presents relationships be
 ![](https://github.com/saf-project/wiki/blob/master/UML/saf_er.png)
 Fig.1. Entity-Relationship (ER) Diagram.
 
-## 2.1 Actor and Manager Services
+## Actor and Manager Services
 
 SAF defines two types of services: Actor and Manager services.
 
@@ -35,7 +35,7 @@ Figure 1. contains list of engagements and services registered in SAF. The table
 Fig.2. SAF Services.
 
 
-## 2.2 Service Interfaces  and Methods
+## Service Interfaces  and Methods
 
 SAF services are using Remote Procedure Call (RPC)  Services . SAF defines the RPC service interfaces in a .proto file and the protocol buffer  compiler will generate service interface code and stabs in a chosen programming language.
 
@@ -65,7 +65,7 @@ A SAF service can expose multiple interfaces, however for an engagement each ser
 - The terms "Service Interface",  "Interface" and SI are used   interchangeably in the document.*    
 -  Name Of the Service contains Name Of Actor and Engagement e.g. ManagerCE, ShipperCE, ShipperCC, etc
 
-## 2.3 Packages 
+## Packages 
 
 Package - group of service interfaces (SI) , required  for a particular engagement.  Since governing rules for engagements in different countries and regions of the world might not match, SAF defines one or more package for engagement. SAF package corresponds to package specifier defined in the [Proto 3 Spec](https://developers.google.com/protocol-buffers/docs/reference/proto3-spec).
 
@@ -80,7 +80,7 @@ SAF package ID contains the following segments separated by dots:
 
 For example, saf.ce.eu.v1a package.
 
-## 2.4 Messages
+## Messages
 
  
 TBD
@@ -96,18 +96,31 @@ TBD
 ### Description
 
 *Start Event*
+
 Exporter fills Export Declaration
+
 *End Event*
+
 Exporter obtains customs clearance
+
 *Mode Of Transportation*
+
 Sea-freight, Containerized, Full Container Load (FCL)
+
 *Regulations*
+
 TBD
+
 *Documents*
+
 TBD
+
 *Actors & Responsibilities*
+
 TBD
+
 *Data Object*
+
 TBD
 
 ### Package:  saf.ce.usa.v1a
