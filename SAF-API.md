@@ -173,7 +173,7 @@ TBD
 
 <span style="text-decoration:underline;">Sequence Diagram</span>
 
-![](https://github.com/saf-project/wiki/blob/master/UML/ce_usa.png)
+![](https://github.com/saf-project/wiki/blob/master/UML/UseCases-CE_USA.png)
 
 <span style="text-decoration:underline;">Primary Path</span>
 <table>
