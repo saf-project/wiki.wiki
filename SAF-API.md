@@ -96,31 +96,24 @@ TBD
 ### Description
 
 *Start Event*
-
 Exporter fills Export Declaration
 
 *End Event*
-
 Exporter obtains customs clearance
 
 *Mode Of Transportation*
-
 Sea-freight, Containerized, Full Container Load (FCL)
 
 *Regulations*
-
 TBD
 
 *Documents*
-
 TBD
 
 *Actors & Responsibilities*
-
 TBD
 
 *Data Object*
-
 TBD
 
 ### Package:  saf.ce.usa.v1a
@@ -405,16 +398,22 @@ TBD
 
 *Start Event*
 Exporter fills Export Declaration
+
 *End Event*
 Exporter obtains customs clearance
+
 *Mode Of Transportation*
 Sea-freight, Containerized, Full Container Load (FCL)
+
 *Regulations*
 TBD
+
 *Documents*
 TBD
+
 *Actors & Responsibilities*
 TBD
+
 *Data Object*
 TBD
 
@@ -438,31 +437,31 @@ TBD
 
 ## 5.2 Use Case: Port-To-Port Transport (CC_PTP)
 ---
-**Description**
+### Description
 
 Contract Of Carriage Engagement for Full Container Load (FCL) Ocean Transport
 
-**Start Event**
+Start Event
 
 Shipper requests quotation for carriage
 
-**End Event**
+End Event
 
 Shipping Line delivers container to consignee at the port of discharge
 
-**Mode Of Transportation**
+Mode Of Transportation
 
 Sea-freight, Containerized, Full Container Load (FCL)
 
-**Regulations**
+Regulations
 
 UCP 600:Article 20
 
-**Typical Terms Of Carriage**
+Typical Terms Of Carriage
 
 Where the Carriage is Ocean Transport, the Shipping Line(Carrier) undertakes to perform and/or in his own name to procure performance of the Carriage from the Port of Loading to the Port of Discharge. If the Carrier is requested by the Merchant to procure Carriage by an inland carrier and the inland carrier in his discretion agrees to do so, such Carriage shall be procured by the Carrier as agent only to the Merchant.
 
-**Documents**
+Documents
 
 Ocean Transport Bill Of Lading
 
