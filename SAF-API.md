@@ -96,24 +96,31 @@ TBD
 ### Description
 
 *Start Event*
+
 Exporter fills Export Declaration
 
 *End Event*
+
 Exporter obtains customs clearance
 
 *Mode Of Transportation*
+
 Sea-freight, Containerized, Full Container Load (FCL)
 
 *Regulations*
+
 TBD
 
 *Documents*
+
 TBD
 
 *Actors & Responsibilities*
+
 TBD
 
 *Data Object*
+
 TBD
 
 ### Package:  saf.ce.usa.v1a
@@ -397,18 +404,23 @@ TBD
 ### Description
 
 *Start Event*
+
 Exporter fills Export Declaration
 
 *End Event*
+
 Exporter obtains customs clearance
 
 *Mode Of Transportation*
+
 Sea-freight, Containerized, Full Container Load (FCL)
 
 *Regulations*
+
 TBD
 
 *Documents*
+
 TBD
 
 *Actors & Responsibilities*
@@ -555,35 +567,35 @@ Where the Carriage is Ocean Transport, the Shipping Line(Carrier) undertakes to 
 TBD
 ## 5.3 Use Case:  Multimodal Transport (CC_MMT)
 ---
-**Description**
+*Description*
 
 Contract Of Carriage Engagement for Full Container Load (FCL) Multimodal Transport
 
-**Start Event**
+*Start Event*
 
 Shipper requests quotation for carriage
 
-**End Event**
+*End Event*
 
 Shipping Line delivers container to consignee at the Port of Discharge or Place Of Delivery
 
-**Mode Of Transportation**
+*Mode Of Transportation*
 
 Sea-freight, Containerized, Full Container Load (FCL)
 
-**Regulations**
+*Regulations*
 
 UCP 600:Article 21
 
-**Typical Terms Of Carriage**
+*Typical Terms Of Carriage*
 
 Where the Shipping Line(Carrier) is Multimodal Transport, the Carrier undertakes to perform and/or in his own name to procure performance of the Carriage from the Place of Receipt or the Port of Loading, whichever is applicable, to the Port of Discharge or the Place of Delivery, whichever is applicable.
 
-**Documents**
+*Documents*
 
 Multimodal Transport Bill Of Lading
 
-**Data Object**
+*Data Object*
 
 TBD
 
