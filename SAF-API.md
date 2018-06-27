@@ -178,7 +178,7 @@ TBD
 <span style="text-decoration:underline;">Primary Path</span>
 <table>
   <tr>
-   <td><strong>Step #</strong>
+   <td><strong>Step#</strong>
    </td>
    <td><strong>Description</strong>
    </td>
@@ -186,68 +186,74 @@ TBD
   <tr>
    <td>1
    </td>
-   <td>Exporter enters EEI details into ExporterSvc.  The following data objects are  entered : Shipment, Parties and Commodities. Transportation object is not entered.
+   <td>Exporter enters EEI Shipment details into ExporterApp and ExporterApp sends request to ManagerCEApp to create CE engagement
    </td>
   </tr>
   <tr>
    <td>2
    </td>
-   <td>ExporterSvc	 sends EEI  to ManagerSvc. ManagerSvc creates CE engagement.
+   <td>ManagerCE	 sends "Shipper's Letter Of Instruction" to ShipperApp.
    </td>
   </tr>
   <tr>
    <td>3
    </td>
-   <td>ManagerSvc requests Transport Object from ShipperSvc. 
+   <td>ShipperApp requests ManagerCCApp to create CC Engagement. 
    </td>
   </tr>
   <tr>
    <td>4
    </td>
-   <td>ShipperSvc requests Transport Object from ManagerSvc (CC)
+   <td>ManagerCCApp returns booking to ShipperApp
    </td>
   </tr>
   <tr>
    <td>5
    </td>
-   <td>ManagerCCSvc creates CC engagement,  obtains Transportation Object and sends Transportation Object to ShipperSvc.
+   <td>ShipperApp transfer Transport Message to ManagerCCApp
    </td>
   </tr>
   <tr>
    <td>6
    </td>
-   <td>ShipperSvc sends Transportation Object to ManagerSvc
+   <td>ManagerCCApp sends Transport message CustomsApp
    </td>
   </tr>
 <tr>
    <td>7
    </td>
-   <td>ManagerCEApp  sends  EEI object to CustomsApp.
+   <td>CustomsApp  sends  EEI object to AES.
    Note: AES doesn't support SAF interface yet 👎, therefore CustomsApp communicates with AES using CBP Proprietary or ANSI X.12 performing as a 'facade' for AES.
    </td>
   </tr>
   <tr>
    <td>8
    </td>
-   <td>CustomsApp sends confirmation of the Export Declaration
+   <td>AES accepts EEI returns ITN number
    </td>
   </tr>
   <tr>
    <td>9
    </td>
-   <td>ManagerCEApp sends EEI object to ExporterApp.
+   <td>CustomsAPP returns  Confirmation to ManagerCEApp.
    </td>
   </tr>
   <tr>
    <td>10
    </td>
-   <td>ManagerCEApp sends EEI Object to ShipperApp.
+   <td>ManagerCEApp sends ITN Message to ExporterApp.
    </td>
   </tr>
   <tr>
    <td>11
    </td>
-   <td>ShipperApp sends ITN to ManagerCEApp
+   <td>ManagerCEApp sends ITN Message to ShipperApp.
+   </td>
+  </tr>
+ <tr>
+   <td>12
+   </td>
+   <td>ShipperApp sends CE Message to ManagerCCApp.
    </td>
   </tr>
 </table>
@@ -295,7 +301,7 @@ TBD
   <tr>
    <td>ManagerCE
    </td>
-   <td>CreateEngagemnt
+   <td>CreateCE
    </td>
    <td>ExporterApp
    </td>
@@ -305,7 +311,7 @@ TBD
   <tr>
    <td>ManagerCE
    </td>
-   <td>ReturnTransport
+   <td>setTransport
    </td>
    <td>ShipperApp
    </td>
@@ -315,7 +321,7 @@ TBD
   <tr>
    <td>ManagerCE
    </td>
-   <td>Confirm
+   <td>ReturnConfoirmation
    </td>
    <td>CustomsApp
    </td>
