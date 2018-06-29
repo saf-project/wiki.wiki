@@ -552,6 +552,8 @@ TBD
 
 <span style="text-decoration:underline;">Sequence Diagram</span>
 
+![](https://github.com/saf-project/wiki/blob/master/UML/UseCases-CC.PTP.png)
+
 <span style="text-decoration:underline;">Actors & Responsibilities </span>
 
 **_As Per Bill Of Lading_**
