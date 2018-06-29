@@ -85,45 +85,14 @@ For example, saf.ce.eu.v1a package.
  
 TBD
 
-# 3. Customs Export Declaration Engagement (CE)
+# 3. CE - Customs Export Declaration Engagement
 
-## 3.1 Engagement Architecture
+## 3.1 Architecture
 
 ![](https://github.com/saf-project/wiki/blob/master/UML/CE_ARC.png)
 
-## 3.2 Use Case: USA Customs Export Declaration (CE_USA)
+## 3.2 Package saf.ce.usa.v1a
 
-### Description
-
-*Start Event*
-
-Exporter fills Export Declaration
-
-*End Event*
-
-Exporter obtains customs clearance
-
-*Mode Of Transportation*
-
-Sea-freight, Containerized, Full Container Load (FCL)
-
-*Regulations*
-
-TBD
-
-*Documents*
-
-TBD
-
-*Actors & Responsibilities*
-
-TBD
-
-*Data Object*
-
-TBD
-
-### Package:  saf.ce.usa.v1a
 
 <span style="text-decoration:underline;">Package Details</span>
 <table>
@@ -133,6 +102,13 @@ TBD
    <td>Customs Export Declaration Process in USA
    </td>
   </tr>
+ <tr>
+  <td>Mode Of Transportation
+  </td>
+  <td>Sea-freight, Containerized, Full Container Load (FCL)
+  </td>
+ </tr>
+ 
   <tr>
    <td>Region
    </td>
@@ -154,7 +130,7 @@ TBD
   <tr>
    <td>Actors
    </td>
-   <td>Exporter, Shipper
+   <td>Exporter, Shipper, USA Customs
    </td>
   </tr>
   <tr>
@@ -169,6 +145,13 @@ TBD
    <td>Exporter and Shipper received confirmation that the shipment has been accepted by Customs
    </td>
   </tr>
+  <tr>
+   <td>Data Object
+   </td>
+   <td>ED - Export Declaration
+   </td>
+  </tr>
+  
 </table>
 
 <span style="text-decoration:underline;">Sequence Diagram</span>
@@ -192,7 +175,7 @@ TBD
   <tr>
    <td>2
    </td>
-   <td>ManagerCE	 sends "Shipper's Letter Of Instruction" to ShipperApp.
+   <td>ManagerCE sends "Shipper's Letter Of Instruction" message to ShipperApp.
    </td>
   </tr>
   <tr>
@@ -204,22 +187,22 @@ TBD
   <tr>
    <td>4
    </td>
-   <td>ManagerCCApp returns booking to ShipperApp
+   <td>ManagerCCApp sends Export Booking to ShipperApp
    </td>
   </tr>
   <tr>
    <td>5
    </td>
-   <td>ShipperApp transfer Transport Message to ManagerCCApp
+   <td>ShipperApp sends Transport Message to ManagerCCApp
    </td>
   </tr>
   <tr>
    <td>6
    </td>
-   <td>ManagerCCApp sends Transport message CustomsApp
+   <td>ManagerCCApp sends EEI message to CustomsApp
    </td>
   </tr>
-<tr>
+  <tr>
    <td>7
    </td>
    <td>CustomsApp  sends  EEI object to AES.
@@ -229,13 +212,13 @@ TBD
   <tr>
    <td>8
    </td>
-   <td>AES accepts EEI returns ITN number
+   <td>AES accepts EEI and returns ITN number
    </td>
   </tr>
   <tr>
    <td>9
    </td>
-   <td>CustomsAPP returns  Confirmation to ManagerCEApp.
+   <td>CustomsAPP sends ITM message to ManagerCEApp.
    </td>
   </tr>
   <tr>
@@ -247,13 +230,13 @@ TBD
   <tr>
    <td>11
    </td>
-   <td>ManagerCEApp sends ITN Message to ShipperApp.
+   <td>ManagerCEApp sends ED Message to ShipperApp.
    </td>
   </tr>
  <tr>
    <td>12
    </td>
-   <td>ShipperApp sends CE Message to ManagerCCApp.
+   <td>ShipperApp sends ED Message to ManagerCCApp.
    </td>
   </tr>
 </table>
@@ -287,115 +270,182 @@ TBD
 <span style="text-decoration:underline;">Interfaces</span>
 
 
+
+_ManagerCE_
+
+
 <table>
   <tr>
-   <td><strong><span style="text-decoration:underline;">Interface</span></strong>
+   <td><strong>Method</strong>
    </td>
-   <td><strong><span style="text-decoration:underline;">Method</span></strong>
+   <td><strong>Client App</strong>
    </td>
-   <td><strong><span style="text-decoration:underline;">Client  App</span></strong>
+   <td><strong>Server App</strong>
    </td>
-   <td><strong><span style="text-decoration:underline;">Server App</span></strong>
+   <td><strong>Parameter
+Message</strong>
+   </td>
+   <td><strong>Return
+Message</strong>
    </td>
   </tr>
   <tr>
-   <td>ManagerCE
-   </td>
    <td>CreateCE
    </td>
    <td>ExporterApp
    </td>
    <td>ManagerCEApp
    </td>
+   <td>
+   </td>
+   <td>
+   </td>
   </tr>
   <tr>
-   <td>ManagerCE
-   </td>
-   <td>setTransport
+   <td>SetTransport
    </td>
    <td>ShipperApp
    </td>
    <td>ManagerCEApp
    </td>
+   <td>
+   </td>
+   <td>
+   </td>
   </tr>
   <tr>
-   <td>ManagerCE
-   </td>
-   <td>ReturnConfoirmation
+   <td>SetITN
    </td>
    <td>CustomsApp
    </td>
    <td>ManagerCEApp
    </td>
+   <td>
+   </td>
+   <td>
+   </td>
+  </tr>
+</table>
+
+
+_ExporterCE_
+
+
+<table>
+  <tr>
+   <td><strong>Method</strong>
+   </td>
+   <td><strong>Client App</strong>
+   </td>
+   <td><strong>Server App</strong>
+   </td>
+   <td><strong>Parameter
+Message</strong>
+   </td>
+   <td><strong>Return
+Message</strong>
+   </td>
   </tr>
   <tr>
-   <td>ExporterCE
-   </td>
-   <td>UpdateEEI
+   <td>SetITN
    </td>
    <td>ManagerCEApp
    </td>
    <td>ExporterApp
    </td>
+   <td>
+   </td>
+   <td>
+   </td>
+  </tr>
+</table>
+
+
+_CustomsCE_
+
+
+<table>
+  <tr>
+   <td><strong>Method</strong>
+   </td>
+   <td><strong>Client App</strong>
+   </td>
+   <td><strong>Server App</strong>
+   </td>
+   <td><strong>Parameter
+Message</strong>
+   </td>
+   <td><strong>Return
+Message</strong>
+   </td>
   </tr>
   <tr>
-   <td>CustomsCE
+   <td>SetITN
    </td>
-   <td>ApplyEEI
-   </td>
-   <td>ManagerCEApp
+   <td>SetEEI
    </td>
    <td>CustomsApp
    </td>
+   <td>
+   </td>
+   <td>
+   </td>
   </tr>
   <tr>
-   <td>ShipperCE
+   <td>ReturnITN
    </td>
-   <td>GetTransport
+   <td>AES
+   </td>
+   <td>CustomsApp
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+  </tr>
+</table>
+
+
+ShipperCE
+
+
+<table>
+  <tr>
+   <td><strong>Method</strong>
+   </td>
+   <td><strong>Client App</strong>
+   </td>
+   <td><strong>Server App</strong>
+   </td>
+   <td><strong>Parameter
+Message</strong>
+   </td>
+   <td><strong>Return
+Message</strong>
+   </td>
+  </tr>
+  <tr>
+   <td>SetSLOI
    </td>
    <td>ManagerCEApp
    </td>
    <td>ShipperApp
    </td>
+   <td>
+   </td>
+   <td>
+   </td>
   </tr>
   <tr>
-   <td>ShipperCE
-   </td>
-   <td>UpdateEEI
+   <td>SetID
    </td>
    <td>ManagerCEApp
    </td>
    <td>ShipperApp
    </td>
-  </tr>
-  <tr>
-   <td>ShipperCC
+   <td>
    </td>
-   <td>ReturnTransport
-   </td>
-   <td>ManagerCCApp
-   </td>
-   <td>ShipperApp
-   </td>
-  </tr>
-  <tr>
-   <td>ManagerCC
-   </td>
-   <td>GetTransport
-   </td>
-   <td>ShipperApp
-   </td>
-   <td>ManagerCCApp
-   </td>
-  </tr>
-  <tr>
-   <td>ManagerCC
-   </td>
-   <td>UpdateITN
-   </td>
-   <td>ShipperApp
-   </td>
-   <td>ManagerCCApp
+   <td>
    </td>
   </tr>
 </table>
@@ -405,239 +455,413 @@ TBD
 *   Google API Design Guide: [https://cloud.google.com/apis/design/](https://cloud.google.com/apis/design/)
 *   AESDirect User Guide (US CBP) [https://www.census.gov/foreign-trade/aes/aesdirect/AESDirect-User-Guide.pdf](https://www.census.gov/foreign-trade/aes/aesdirect/AESDirect-User-Guide.pdf)
 
-## 3.3 Use Case: Customs Export Declaration in European Union (CE_EU)
-
-### Description
-
-*Start Event*
-
-Exporter fills Export Declaration
-
-*End Event*
-
-Exporter obtains customs clearance
-
-*Mode Of Transportation*
-
-Sea-freight, Containerized, Full Container Load (FCL)
-
-*Regulations*
+## 3.3 Package saf.ce.eu.v1a
 
 TBD
 
-*Documents*
+# 4. CI - Customs Import Declaration Engagement
 
 TBD
 
-*Actors & Responsibilities*
-TBD
+# 5. CC - Container Carriage Engagement
 
-*Data Object*
-TBD
+## 5.1 Architecture
 
 
 
-### Package:  saf.ce.eu.v1a
+## **_5.2 Package saf.cc.ptp.v1a_**
 
+<span style="text-decoration:underline;">Package Details</span>
 
-
-TBD
-
-# 4. Customs Import Declaration Engagement (CI)
-
-TBD
-
-# 5. Container Carriage Engagement (CC)
-
-## 5.1 Engagement Architecture
-
-
-
-## 5.2 Use Case: Port-To-Port Transport (CC_PTP)
----
-### Description
-
-Contract Of Carriage Engagement for Full Container Load (FCL) Ocean Transport
-
-Start Event
-
-Shipper requests quotation for carriage
-
-End Event
-
-Shipping Line delivers container to consignee at the port of discharge
-
-Mode Of Transportation
-
-Sea-freight, Containerized, Full Container Load (FCL)
-
-Regulations
-
-UCP 600:Article 20
-
-Typical Terms Of Carriage
-
-Where the Carriage is Ocean Transport, the Shipping Line(Carrier) undertakes to perform and/or in his own name to procure performance of the Carriage from the Port of Loading to the Port of Discharge. If the Carrier is requested by the Merchant to procure Carriage by an inland carrier and the inland carrier in his discretion agrees to do so, such Carriage shall be procured by the Carrier as agent only to the Merchant.
-
-Documents
-
-Ocean Transport Bill Of Lading
-
-**Actors & Responsibilities As Per Bill Of Lading**
 
 <table>
   <tr>
-   <td>Actor
+   <td>Description
    </td>
-   <td>Responsibility
-   </td>
-  </tr>
-  <tr>
-  <td>Shipping Line
-   </td>
-   <td>Indicate terms and conditions of carriage or make reference to another source containing the terms and conditions of carriage
+   <td>Port-To-Port Transport (CC_PTP)
    </td>
   </tr>
   <tr>
-   <td>Shipping Line
+   <td>Mode Of Transportation
    </td>
-   <td>Sign BOL and indicate that the goods have been shipped on board a named vessel at the port of loading
-   </td>
-  </tr>
-  <tr>
-   <td>Master
-   </td>
-   <td>Sign BOL
-   </td>
-  </tr>
-</table>
-**Actors & Responsibilities (Others)**
-<table>
-  <tr>
-   <td>Actor
-   </td>
-   <td>Responsibility
+   <td>Sea-freight, Containerized, Full Container Load (FCL)
    </td>
   </tr>
   <tr>
-   <td>Shipping Line
+   <td>Region
    </td>
-   <td>Carriage of Container
-   </td>
-  </tr>
-  <tr>
-   <td>Shipping Line
-   </td>
-   <td>Release Empty Container
+   <td>All
    </td>
   </tr>
   <tr>
-   <td>Shipper
+   <td>Version
    </td>
-   <td>Pay Freight
-   </td>
-  </tr>
-  <tr>
-   <td>Shipper
-   </td>
-   <td>Provide Container VGM
+   <td>v1a
    </td>
   </tr>
   <tr>
-   <td>Shipper
+   <td>Engagement
    </td>
-   <td>Forward Container to Port (Terminal) Of Loading
-   </td>
-  </tr>
-  <tr>
-   <td>Consignee
-   </td>
-   <td>Pickup from Port (Terminal) of Discharge
+   <td>CC
    </td>
   </tr>
   <tr>
-   <td>Consignee
+   <td>Actors
    </td>
-   <td>Return empty container to the designated Depot
+   <td>Exporter, Shipper, USA Customs
+   </td>
+  </tr>
+  <tr>
+   <td>Start Event
+   </td>
+   <td>Shipper requests quotation for carriage
+   </td>
+  </tr>
+  <tr>
+   <td>End Event
+   </td>
+   <td>Shipping Line delivers container to consignee at the port of discharge
+   </td>
+  </tr>
+  <tr>
+   <td>Regulations
+   </td>
+   <td>UCP 600:Article 20
+   </td>
+  </tr>
+  <tr>
+   <td>Documents
+   </td>
+   <td>Ocean Transport Bill Of Lading
+   </td>
+  </tr>
+  <tr>
+   <td>Typical Terms Of Carriage
+   </td>
+   <td>Where the Carriage is Ocean Transport, the Shipping Line(Carrier) undertakes to perform and/or in his own name to procure performance of the Carriage from the Port of Loading to the Port of Discharge. If the Carrier is requested by the Merchant to procure Carriage by an inland carrier and the inland carrier in his discretion agrees to do so, such Carriage shall be procured by the Carrier as agent only to the Merchant.
+   </td>
+  </tr>
+  <tr>
+   <td>Data Object
+   </td>
+   <td>PTP
    </td>
   </tr>
 </table>
 
 
-**Typical Terms Of Carriage**
+<span style="text-decoration:underline;">Sequence Diagram</span>
 
-Where the Carriage is Ocean Transport, the Shipping Line(Carrier) undertakes to perform and/or in his own name to procure performance of the Carriage from the Port of Loading to the Port of Discharge.
+<span style="text-decoration:underline;">Actors & Responsibilities </span>
 
-**Data Object**
-
-TBD
-## 5.3 Use Case:  Multimodal Transport (CC_MMT)
----
-*Description*
-
-Contract Of Carriage Engagement for Full Container Load (FCL) Multimodal Transport
-
-*Start Event*
-
-Shipper requests quotation for carriage
-
-*End Event*
-
-Shipping Line delivers container to consignee at the Port of Discharge or Place Of Delivery
-
-*Mode Of Transportation*
-
-Sea-freight, Containerized, Full Container Load (FCL)
-
-*Regulations*
-
-UCP 600:Article 21
-
-*Typical Terms Of Carriage*
-
-Where the Shipping Line(Carrier) is Multimodal Transport, the Carrier undertakes to perform and/or in his own name to procure performance of the Carriage from the Place of Receipt or the Port of Loading, whichever is applicable, to the Port of Discharge or the Place of Delivery, whichever is applicable.
-
-*Documents*
-
-Multimodal Transport Bill Of Lading
-
-*Data Object*
-
-TBD
-
-## 5.4 Use Case:  Non-Negotiable Sea Waybill Transport (CC_NSW)
----
-**Description**
-
-Contract Of Carriage Engagement for Full Container Load (FCL) Non-Negotiable Sea Waybill Transport
-
-**Start Event**
-
-Shipper requests quotation for carriage
-
-**End Event**
-
-Shipping Line delivers container to consignee at the Port of Discharge or Place Of Delivery
-
-**Mode Of Transportation**
-
-Sea-freight, Containerized, Full Container Load (FCL)
-
-**Regulations**
-
-UCP 600:Article 19
-
-**Typical Terms Of Carriage**
-
-TBD
-
-**Documents**
-
-Non-Negotiable Sea Waybill
-
-**Data Object**
-
-TBD
+**_As Per Bill Of Lading_**
 
 
+<table>
+  <tr>
+   <td><em>Actor</em>
+   </td>
+   <td><em>Responsibility</em>
+   </td>
+  </tr>
+  <tr>
+   <td><em>Shipping Line</em>
+   </td>
+   <td><em>Indicate terms and conditions of carriage or make reference to another source containing the terms and conditions of carriage</em>
+   </td>
+  </tr>
+  <tr>
+   <td><em>Shipping Line</em>
+   </td>
+   <td><em>Sign BOL and indicate that the goods have been shipped on board a named vessel at the port of loading</em>
+   </td>
+  </tr>
+  <tr>
+   <td><em>Master</em>
+   </td>
+   <td><em>Sign BOL</em>
+   </td>
+  </tr>
+</table>
 
+
+**_Others_**
+
+
+<table>
+  <tr>
+   <td><em>Actor</em>
+   </td>
+   <td><em>Responsibility</em>
+   </td>
+  </tr>
+  <tr>
+   <td><em>Shipping Line</em>
+   </td>
+   <td><em>Carriage of Container</em>
+   </td>
+  </tr>
+  <tr>
+   <td><em>Shipping Line</em>
+   </td>
+   <td><em>Release Empty Container</em>
+   </td>
+  </tr>
+  <tr>
+   <td><em>Shipper</em>
+   </td>
+   <td><em>Pay Freight</em>
+   </td>
+  </tr>
+  <tr>
+   <td><em>Shipper</em>
+   </td>
+   <td><em>Provide Container VGM</em>
+   </td>
+  </tr>
+  <tr>
+   <td><em>Shipper</em>
+   </td>
+   <td><em>Forward Container to Port (Terminal) Of Loading</em>
+   </td>
+  </tr>
+  <tr>
+   <td><em>Consignee</em>
+   </td>
+   <td><em>Pickup from Port (Terminal) of Discharge</em>
+   </td>
+  </tr>
+  <tr>
+   <td><em>Consignee</em>
+   </td>
+   <td><em>Return empty container to the designated Depot</em>
+   </td>
+  </tr>
+</table>
+
+
+_Primary Path_
+
+
+<table>
+  <tr>
+   <td><strong><em>Step#</em></strong>
+   </td>
+   <td><strong><em>Description</em></strong>
+   </td>
+  </tr>
+  <tr>
+   <td><em>12</em>
+   </td>
+   <td>
+   </td>
+  </tr>
+</table>
+
+
+_Glossary_
+
+
+<table>
+  <tr>
+   <td><strong><em>Term</em></strong>
+   </td>
+   <td><strong><em>Definition</em></strong>
+   </td>
+  </tr>
+  <tr>
+   <td>
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td>
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td>
+   </td>
+   <td>
+   </td>
+  </tr>
+</table>
+
+
+_Interfaces_
+
+_ManagerCE_
+
+
+<table>
+  <tr>
+   <td><strong><em>Method</em></strong>
+   </td>
+   <td><strong><em>Client App</em></strong>
+   </td>
+   <td><strong><em>Server App</em></strong>
+   </td>
+   <td><strong><em>Parameter Message</em></strong>
+   </td>
+   <td><strong><em>Return Message</em></strong>
+   </td>
+  </tr>
+  <tr>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+  </tr>
+</table>
+
+
+_ExporterCE_
+
+
+<table>
+  <tr>
+   <td><strong><em>Method</em></strong>
+   </td>
+   <td><strong><em>Client App</em></strong>
+   </td>
+   <td><strong><em>Server App</em></strong>
+   </td>
+   <td><strong><em>Parameter Message</em></strong>
+   </td>
+   <td><strong><em>Return Message</em></strong>
+   </td>
+  </tr>
+  <tr>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+  </tr>
+</table>
+
+
+_CustomsCE_
+
+
+<table>
+  <tr>
+   <td><strong><em>Method</em></strong>
+   </td>
+   <td><strong><em>Client App</em></strong>
+   </td>
+   <td><strong><em>Server App</em></strong>
+   </td>
+   <td><strong><em>Parameter Message</em></strong>
+   </td>
+   <td><strong><em>Return Message</em></strong>
+   </td>
+  </tr>
+  <tr>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+  </tr>
+</table>
+
+
+_ShipperCE_
+
+
+<table>
+  <tr>
+   <td><strong><em>Method</em></strong>
+   </td>
+   <td><strong><em>Client App</em></strong>
+   </td>
+   <td><strong><em>Server App</em></strong>
+   </td>
+   <td><strong><em>Parameter Message</em></strong>
+   </td>
+   <td><strong><em>Return Message</em></strong>
+   </td>
+  </tr>
+  <tr>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+  </tr>
+</table>
+
+
+_Resources_
