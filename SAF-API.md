@@ -260,7 +260,7 @@ TBD
    </td>
   </tr>
  <tr>
-   <td>13
+   <td>14
    </td>
    <td>ShipperApp sends ED Message to ManagerCCApp.
    </td>
