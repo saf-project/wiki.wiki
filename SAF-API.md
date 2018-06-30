@@ -175,66 +175,92 @@ TBD
   <tr>
    <td>2
    </td>
-   <td>ManagerCE sends "Shipper's Letter Of Instruction" message to ShipperApp.
+   <td>ManagerCE sends SLOI - Shipper's Letter Of Instruction message to ShipperApp.
    </td>
   </tr>
   <tr>
    <td>3
    </td>
-   <td>ShipperApp requests ManagerCCApp to create CC Engagement. 
+   <td>ShipperApp requests Carriage Rate from ManagerCCApp
    </td>
   </tr>
-  <tr>
+  
+<tr>
    <td>4
+   </td>
+   <td>ManagerCCApp returns  Carriage Rate
+   </td>
+  </tr>
+
+<tr>
+   <td>5
+   </td>
+   <td>ShipperApp requests Export Booking  from ManagerCCApp
+   </td>
+  </tr>
+
+
+<tr>
+   <td>5
+   </td>
+   <td>ShipperApp requests Export Booking  from ManagerCCApp
+   </td>
+  </tr>
+
+<tr>
+   <td>6
    </td>
    <td>ManagerCCApp sends Export Booking to ShipperApp
    </td>
   </tr>
-  <tr>
-   <td>5
+  
+
+
+<tr>
+   <td>7
    </td>
    <td>ShipperApp sends Transport Message to ManagerCCApp
    </td>
   </tr>
   <tr>
-   <td>6
+   <td>8
    </td>
    <td>ManagerCCApp sends EEI message to CustomsApp
    </td>
   </tr>
   <tr>
-   <td>7
+   <td>9
    </td>
    <td>CustomsApp  sends  EEI object to AES.
    Note: AES doesn't support SAF interface yet 👎, therefore CustomsApp communicates with AES using CBP Proprietary or ANSI X.12 performing as a 'facade' for AES.
    </td>
   </tr>
   <tr>
-   <td>8
+   <td>10
    </td>
    <td>AES accepts EEI and returns ITN number
    </td>
   </tr>
   <tr>
-   <td>9
+   <td>11
    </td>
-   <td>CustomsAPP sends ITM message to ManagerCEApp.
+   <td>CustomsAPP sends ITN message to ManagerCEApp.
    </td>
   </tr>
   <tr>
-   <td>10
+   <td>12
    </td>
    <td>ManagerCEApp sends ITN Message to ExporterApp.
    </td>
   </tr>
   <tr>
-   <td>11
+   <td>13
    </td>
    <td>ManagerCEApp sends ED Message to ShipperApp.
    </td>
   </tr>
  <tr>
-   <td>12
+   <td>13
    </td>
    <td>ShipperApp sends ED Message to ManagerCCApp.
    </td>
