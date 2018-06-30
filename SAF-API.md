@@ -154,7 +154,7 @@ TBD
   
 </table>
 
-<span style="text-decoration:underline;">Sequence Diagram</span>
+**Sequence Diagram**
 
 ![](https://github.com/saf-project/wiki/blob/master/UML/UseCases-CE.USA.png)
 
@@ -293,7 +293,8 @@ TBD
    </td>
   </tr>
 </table>
-<span style="text-decoration:underline;">Interfaces</span>
+
+**Interfaces**
 
 
 
@@ -432,7 +433,7 @@ Message</strong>
 </table>
 
 
-ShipperCE
+_ShipperCE_
 
 
 <table>
@@ -463,7 +464,7 @@ Message</strong>
    </td>
   </tr>
   <tr>
-   <td>SetID
+   <td>SetED
    </td>
    <td>ManagerCEApp
    </td>
